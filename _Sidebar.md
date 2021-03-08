@@ -1,12 +1,12 @@
 # **Menu**
  * Schéma global
 ## Service A
-* Analyse service A
+* Analyse
 * Config
 * Doc
 * Sécurité
 ## Service B
-* Analyse service B
+* Analyse
 * Config
 * Doc
 * Sécurité
