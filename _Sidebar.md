@@ -1,17 +1,22 @@
 # **Menu**
  * Schéma global
-## Service A
+## Service DNS
 * Analyse
 * Config
 * Doc
 * Sécurité
-## Service B
+## Service Web
+* Analyse
+* Config
+* Doc
+* Sécurité
+## Service Mail
 * Analyse
 * Config
 * Doc
 * Sécurité
 ## Prototype
-* Analyse et Schema
+* Analyse et Schéma
 * Config
 * Doc
 * Sécurité
