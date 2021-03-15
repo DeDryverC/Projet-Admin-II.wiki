@@ -1,7 +1,7 @@
 # **Menu**
  * Schéma global
 ## Service DNS
-* Analyse
+* [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-DNS)
 * Config
 * Doc
 * Sécurité
