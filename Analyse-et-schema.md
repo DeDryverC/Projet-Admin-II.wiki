@@ -2,7 +2,7 @@
 # Schéma réseau : (incomplet)
 
 
-![Schéma réseau de woodytoys](http://image.noelshack.com/fichiers/2021/11/1/1615815374-untitled-diagram-1.png)
+![Schéma réseau de woodytoys](http://image.noelshack.com/fichiers/2021/11/1/1615815716-schema-v2-vpd.png)
 
 
 # Répartition du travail : 
