@@ -11,7 +11,7 @@
 * Analyse:
 > DNS, Mail
 * Config:
-> Gestion protocole, VoIP
+> Gestion prototype, VoIP
 * Documentation:
 > Service interne, DNS
 * Sécurisation:
@@ -27,16 +27,16 @@
 * Documentation:
 > VoIP, Web
 * Sécurisation:
-> Gestion protocole, services interne
+> Gestion prototype, services interne
 
 ***
 
 ## Chris:
 * Analyse:
-> VoIP, Gestion protocole
+> VoIP, Gestion prototype
 * Config:
 > Services interne, Web
 * Documentation:
-> Mail, Gestion protocole
+> Mail, Gestion prototype
 * Sécurisation:
 > DNS, Mail
