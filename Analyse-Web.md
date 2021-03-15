@@ -30,10 +30,15 @@ Il faut trouver une solution pour stocker et permettre soit aux employé ou aux 
 ## Solution choisie :
 ### Serveur Apache HTTPS.
 Notre client utilise MySQL, PHP donc même si Gninx est plus rapide, il est préférable de choisir un outil avec une meilleure compatibilité avec les technologies déjà en place. de plus, nous utilisons un VPS sous linux, cela renforce le choix d'Apache qui globalement fonctionne très bien sur les distributions Linux.
+Pour de meilleurs performances et une meilleure sécurité, il serait préférable de mettre en place un reverse Proxy.
 
 ### Mise en place de la solution : 
-Installation d'Apache:
-```bash
-sudo apt-get install apache2
-sudo apt-get install php
-```
+Installation d'Apache.
+Donner les droit a l'utilisateur www-data qui vient d'être crée.
+Vérifier le status du serveur
+Configurer le serveur.
+
+
+
+Sécurité : 
+Mise en place d'un reverse Proxy
