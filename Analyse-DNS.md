@@ -12,3 +12,9 @@ Le client a besoin d'un service de résolution de noms de domaines, il n'a pas d
 - Nous n'avons pas besoin d'API car pas besoin d'automatisation de la configuration
 
 ## Etapes de configuration
+* Installer bind9 avec apt
+* Configurer la délégation au niveau de la zone parent
+* Configurer le NS sur le port 53
+* Le NS doit répondre aux requêtes DNS sur la zone wtX et pas aux autres zones
+* Configurer les fichiers de zone: SOA, RR NS, RR des sites publics, RR MX, RR SRV pour la VoIP
+* [optionnel] Configurer l'IPv6
