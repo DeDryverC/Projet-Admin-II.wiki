@@ -1,5 +1,5 @@
 ## Besoins Techniques
-Le client a besoin d'un service de résolution de noms de domaines, il n'a pas de demandes particulières par rapport à celui ci
+Le client a besoin d'un serveur DNS qui fera office de SOA Externe
 ## Solutions possibles
 - BIND9: IPv6, DNSSEC, RRL
 - dnsmasq: IPv6, lightweight, DNSSEC
