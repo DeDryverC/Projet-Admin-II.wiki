@@ -10,6 +10,7 @@ Le client a besoin d'un service de résolution de noms de domaines, il n'a pas d
 - Il couvre toutes les fonctionnalités DNS de base
 - Gratuit et distribué avec debian
 - Nous n'avons pas besoin d'API car pas besoin d'automatisation de la configuration
+- Il peut implémenter DNSSEC
 
 ## Etapes de configuration
 * Installer bind9 avec apt
