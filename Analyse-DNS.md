@@ -1,5 +1,5 @@
 ## Besoins Techniques
-Le client a besoin d'un serveur DNS qui fera office de SOA Externe
+Le client a besoin d'un serveur DNS qui fera office de SOA Externe pour permettre aux postes de l'entreprise d'accéder aux sites web internes et externes
 ## Solutions possibles
 1. BIND9: 
  + OpenSource
