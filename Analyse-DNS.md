@@ -2,19 +2,31 @@
 Le client a besoin d'un serveur DNS qui fera office de SOA Externe
 ## Solutions possibles
 1. BIND9: 
+ + OpenSource
  + IPv6
  + DNSSEC
  + RRL
 2. dnsmasq: 
+ + OpenSource
  + IPv6 
  + Lightweight
  + DNSSEC
 3. PowerDNS: 
+ + OpenSource
  + IPv6
  + Low memory
  + DNSSEC
 4. Unbound
+ + OpenSource
  + Peut DNSSEC mais avec un module
+
+### Comparatif
+| Solution  | Avantages | Inconvenients |
+| ---| ---|---|
+|Bind9|-Documentation très complète car le plus utilisé au monde<br/> -prend en charge IpV6<br/> -prend en charge DNSSEC donc avantage de sécurité <br/> -Utilise RRL qui sert de défense contre les DDOS |-Relativement lourd donc ne convient pas pour les petites machines |
+| dnsmasq| -Prend en charge Ipv6<br/>-Bien pour des petits réseaux<br/> -Léger<br/> -Implémente DNSSEC |-Ne sert que de résolveur|
+|PowerDNS|-Ne demande pas beaucoup de mémoire<br/> -prend en charge DNSSEC<br/> -Peut utiliser plusieurs processeurs<br/> -Supporte Ipv6|- Pas vraiment d'inconvénient|
+|Unbound|-DNS léger<br/> -Permet au client de chiffrer ses communications avec le DNS-over-TLS<br/> -multiplateformes|-Peut implémenter DNSSEC mais cela nécessite un module supplémentaire|
 
 ## Solution choisie
 ### BIND9 :
