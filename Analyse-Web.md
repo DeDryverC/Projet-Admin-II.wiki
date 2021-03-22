@@ -47,6 +47,7 @@ Nous allons utiliser un reverse proxy car, premièrement il y a un avantage car 
 2. conf-enabled
 3. sites-enabled
 * Faire des configurations pour les 3 sites
+
 **Si utilisation de PHP** :
 * Mettre a jour le cache d'entrepôt
 * Ajouter SURY.
