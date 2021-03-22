@@ -39,11 +39,23 @@ Notre client utilise MySQL, PHP donc même si Gninx est plus rapide, il est pré
 Nous allons utiliser un reverse proxy car, premièrement il y a un avantage car nous allons mettre en place un site web qui passera dans les serveurs de l'entreprise, et grâce au cache du reverse proxy, les utilisateurs de ses sites web auront plus de facilité a se connecter rapidement aux sites. De plus, nous allons avoir plusieurs type de services et serveurs, il va falloir bien "router" toutes les données entrante, et le reverse proxy permet de mettre cela en place.
 
 ### Mise en place de la solution : 
-Installation d'Apache.
-Donner les droit a l'utilisateur www-data qui vient d'être crée.
-Vérifier le status du serveur
-Configurer le serveur.
-
+* Installation d'Apache.
+* Donner les droit a l'utilisateur www-data qui vient d'être crée.
+* Vérifier le status du serveur
+* Configurer le serveur. /etc/apache2/
+1. mods-enabled
+2. conf-enabled
+3. sites-enabled
+* Faire des configurations pour les 3 sites
+**Si utilisation de PHP** :
+* Mettre a jour le cache d'entrepôt
+* Ajouter SURY.
+* Remettre a jour le cache.
+* Installer PHP
+* Installer les modules apache-php
+* Verifier / activer le module php
+* Relancer le serveur Apache.
+* Editer la page php /var/www/html/
 
 
 Sécurité : 
