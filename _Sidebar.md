@@ -17,7 +17,7 @@
 * Sécurité
 ## Service VoIP
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-VoIP)
-* Installation
+* [Installation](https://github.com/DeDryverC/Projet-Admin-II/wiki/Installation-VoIP)
 * Config
 * Doc
 * Sécurité
