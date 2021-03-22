@@ -5,7 +5,8 @@ Le client a besoin de stocker 3 services web:
 2. Un site web simple pour les visiteurs
 3. Un site dynamique réservé aux revendeurs B2B.
 
-Il faut trouver une solution pour stocker et permettre soit aux employé ou aux personnes exterieur d'accéder aux différents sites selon leurs permissions. Il faut choisir un serveur et une technologie adapté a leurs besoin et optimisé.
+Il faut trouver une solution pour stocker et permettre soit aux employé ou aux personnes extérieur d'accéder aux différents sites selon leurs permissions. Il faut choisir un serveur et une technologie adapté a leurs besoin et optimisé.
+Il faut donc trouver et installer un serveur qui va gérer la mise en place des sites web, ainsi qu'un protocole et un proxy qui permettera au site dêtre sécurisé. On va devoir donc configurer un serveur web ainsi que le proxy.
 
 ## Solution possible : 
 ### Choix du serveur : 
@@ -58,6 +59,13 @@ Nous allons utiliser un reverse proxy car, premièrement il y a un avantage car 
 * Relancer le serveur Apache.
 * Editer la page php /var/www/html/
 
+** Mise en place du Proxy **:
+* Avoir Apache,
+* Activer les 2 modules proxy et proxy_http
+* Redémarrer apache.
+* Créer un virtualHost
+* Le configurer en reverse proxy
+* Activer et redemarrer Apache.
 
 Sécurité : 
 Mise en place d'un reverse Proxy
@@ -69,3 +77,4 @@ Mise en place d'un reverse Proxy
 * https://waytolearnx.com/2018/12/difference-entre-iis-et-apache.html
 * https://le-routeur-wifi.com/types-serveurs-proxy/
 * https://digitalboxweb.wordpress.com/2020/03/14/mettre-en-place-apache2-sur-son-vps/
+* https://perhonen.fr/blog/2015/05/un-reverse-proxy-apache-avec-mod_proxy-1713#:~:text=Pour%20utiliser%20Apache%20en%20mode,proxy_http%20via%20la%20commande%20a2enmod%20.&text=Le%20module%20proxy%20permet%20l,et%20HTTPS%20au%20module%20proxy%20.
