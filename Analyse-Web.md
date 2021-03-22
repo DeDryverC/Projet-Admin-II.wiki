@@ -65,6 +65,7 @@ Mise en place d'un reverse Proxy
 ***
 
 ## Sources:
-https://kinsta.com/fr/blog/nginx-vs-apache/
-https://waytolearnx.com/2018/12/difference-entre-iis-et-apache.html
-https://le-routeur-wifi.com/types-serveurs-proxy/
+* https://kinsta.com/fr/blog/nginx-vs-apache/
+* https://waytolearnx.com/2018/12/difference-entre-iis-et-apache.html
+* https://le-routeur-wifi.com/types-serveurs-proxy/
+* https://digitalboxweb.wordpress.com/2020/03/14/mettre-en-place-apache2-sur-son-vps/
