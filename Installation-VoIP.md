@@ -45,3 +45,5 @@ exten => 11,1,Dial(SIP/comptable)
 exten => 12,1,Dial(SIP/bureau)
 ```
 Chaque extension commence par une série de chiffre à composer sur l'un des cadrant pour déclencher l'extension. Le second paramètre est une priorité car une extension peut être un véritable script composé de plusieurs lignes. Enfin le dernier paramètre est une macro Asterisk, ici Dial, qui va composer le numéro SIP d'un des deux téléphones.  
+
+Nous pouvons effectuer nos premiers tests. Premièrement, arrêter le service asterisk ```/etc/init.d/asterisk stop```puis le démarrer en debug mode avec la commande suivante : ```asterisk -cvvv```  
