@@ -1,0 +1,1 @@
+![Schéma du réseau](http://image.noelshack.com/fichiers/2021/12/1/1616416809-schema-archi-v3.png)
