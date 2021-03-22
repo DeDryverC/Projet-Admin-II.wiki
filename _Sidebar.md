@@ -10,8 +10,8 @@
 * Config
 * Doc
 * Sécurité
-## Service Mail(https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Mail)
-* Analyse
+## Service Mail
+* [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Mail)
 * Config
 * Doc
 * Sécurité
