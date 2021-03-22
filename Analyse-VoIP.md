@@ -37,10 +37,46 @@ configurer les 2 serveurs de téléphonie pour se contacter en interne avec nouv
 
 ## Solution choisie
 Asterisk:  
-C'est le service VoIP le plus répandu sur le marché. Il est souple, totalement libre de droits, possède un contenu évoluant chaque année.  
+Leader depuis sa création en 1999,c'est le service VoIP le plus répandu sur le marché. Il est souple, totalement libre de droits, possède un contenu évoluant chaque année.  
 De nombreuses solutions propriétaires ou libres de droits sont basées sur Asterisk.
 
+## Installation
+Il existe de nombreuses distributions d'Asterisk pré-fabriquées, notamment avec des GUI pour faciliter l'installation (ex: FreePBX). Cependant, nous désirerions configurer notre réseau personnellement pour éviter les problèmes d'incompatibilité.  
+Pour installer Asterisk sur une machine Debian (ainsi que des messages vocaux en français):
+```
+aptitude install asterisk asterisk-config asterisk-prompt-fr-proformatique
+```
+désormais Asterisk est prêt à être lancé dans le dossier ```\etc\asterisk```
+MAIS configurons-le d'abord, allez dans ce dossier et écrasez le fichier sip.conf avec la configuration suivante :
+```
+[general]
+defaultexpirey=1800
+dtmfmode=auto
+qualify=yes
+```
+dans ```[general]``` se trouvent les paramétrages communs à TOUS les éléments connectés au moteur SIP d'Asterisk.  
 
+Pour ajouter des appareils, il faut ajouter à la suite de sections : 
+```
+[salon]
+type=friend
+username=salon
+qualify=no
+secret=salon_password
+host=dynamic
+context=maison
+language=fr
+
+[bureau]
+type=friend
+username=bureau
+qualify=no
+secret=bureau_password
+host=dynamic
+context=maison
+language=fr
+```
+Cet exemple va créer 2 softphones, les noms entre [] sont évidemment modifiables ainsi que la variable "secret" et "context". La variable "host" est dynamic dans notre exemple car on ne connait pas son adresse ip mais en temps normal, indiquez l'ip de l'appareil correspondant.
 ### Sources
 * https://www.idtexpress.com/fr/blog/saving-wholesale-voip-termination/
 * https://artisan.karma-lab.net/comment-mettre-place-sa-telephonie-grace-a-asterisk
