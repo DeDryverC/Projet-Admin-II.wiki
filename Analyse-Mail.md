@@ -1,5 +1,5 @@
 ## Besoins Techniques
-L'entreprise veut fournir a chacun des ses employés une adresse mail d'un format donné. Elle veut également disposer d'adresses mail génériques qui redirigeront le courriel vers différents services. Les employés auront accès a leur courriel depuis un client mail classique mais pourront également y avoir accès à l'extérieur de l'entreprise
+L'entreprise veut fournir a chacun des ses employés une adresse mail d'un format donné. Elle veut également disposer d'adresses mail génériques qui redirigeront le courriel vers différents services, a savoir contact@woodytoys.be et b2b@woodytoys.be . Les employés auront accès a leur courriel depuis un client mail classique mais pourront également y avoir accès à l'extérieur de l'entreprise
 ## Solutions possibles
 
 * Exim : Exim est en ce moment le MTA par défaut sur les systemes Debian/Linux, il est configurable a souhaits et possède des fonctionnalités qui manquent sur certains MTA.
@@ -14,11 +14,16 @@ L'entreprise veut fournir a chacun des ses employés une adresse mail d'un forma
 |Sendmail |-Portable<br/> -Flexible<br/> -Facile a configurer| -Difficile a customiser<br/> -Mécanisme de sécurité inadéquat<br/> -Presque plus utilisé dans le monde|
 
 ## Solution choisie
-### Exim : Exim est en effet déjà disponible sur les systèmes debian et sa configuration est relativement aisée. Sa documentation est complète et son architecture est flexible. De plus exim continue de recevoir des corrections de bug fréquemment et sa sécurité est élevée.
+### Exim : 
+Exim est en effet déjà disponible sur les systèmes debian et sa configuration est relativement aisée. Sa documentation est complète et son architecture est flexible. De plus exim continue de recevoir des corrections de bug fréquemment et sa sécurité est élevée.
 
 
 ## Etapes de configuration
-
+- [] 
+- []
+- []
+- []
+- []
 
 
 ### Sources
