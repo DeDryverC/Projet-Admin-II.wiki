@@ -11,7 +11,7 @@ L'entreprise veut fournir a chacun des ses employés une adresse mail d'un forma
 |--- |--- | ---|
 |Exim | -Beaucoup de méthode d'authentification<br/> -Généralement déjà distribué avec linux<br/> -Configuration flexible<br/> -Evolutivité<br/> -Antispam comprit dedans |-Opérations de file d'attente lentes<br/>|
 |Postfix | -Orienté sécurité<br/> -Compatible avec sendmail<br/> -Marche bien avec des files d'attente élevées<br/> -Développement actif<br/> -Antispam comprit dedans | -Difficile à configurer|
-|Sendmail |-Portable<br/> -Flexible<br/> -Facile a configurer| -Difficile a customiser<br/> -Mécanisme de sécurité inadéquat<br/> -Presque plus utilisé dans le monde|
+|Sendmail |-Portable<br/> -Flexible<br/>| -Difficile a customiser<br/> -Mécanisme de sécurité inadéquat<br/> -Presque plus utilisé dans le monde|
 
 ## Solution choisie
 ### Exim : 
