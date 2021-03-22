@@ -6,6 +6,7 @@ Le client a besoin de stocker 3 services web:
 3. Un site dynamique réservé aux revendeurs B2B.
 
 Il faut trouver une solution pour stocker et permettre soit aux employé ou aux personnes extérieur d'accéder aux différents sites selon leurs permissions. Il faut choisir un serveur et une technologie adapté a leurs besoin et optimisé.
+
 Il faut donc trouver et installer un serveur qui va gérer la mise en place des sites web, ainsi qu'un protocole et un proxy qui permettera au site dêtre sécurisé. On va devoir donc configurer un serveur web ainsi que le proxy.
 
 ## Solution possible : 
