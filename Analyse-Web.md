@@ -29,7 +29,7 @@ Il faut trouver une solution pour stocker et permettre soit aux employé ou aux 
 
 ## Solution choisie :
 ### Serveur Apache HTTPS.
-Notre client utilise MySQL, PHP donc même si Gninx est plus rapide, il est préférable de choisir un outil avec une meilleure compatibilité avec les technologies déjà en place. de plus, nous utilisons un VPS sous linux, cela renforce le choix d'Apache qui globalement fonctionne très bien sur les distributions Linux.
+Notre client utilise MySQL, PHP donc même si Gninx est plus rapide, il est préférable de choisir un outil avec une meilleure compatibilité avec les technologies déjà en place. Nous allons donc choisir Apache car il est utilisé sur système Linux donc une licence gratuite qui permettrais de ne pas acheter de licence Windows dans le cas ou nous utiliserons IIS, et par rapport a Gninx, Apache a plus d'avantage sur Linux la ou Gninx a un peu de retard.
 Pour de meilleurs performances et une meilleure sécurité, il serait préférable de mettre en place un reverse Proxy.
 
 ### Mise en place de la solution : 
