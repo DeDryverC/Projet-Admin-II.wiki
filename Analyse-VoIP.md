@@ -58,13 +58,13 @@ dans ```[general]``` se trouvent les paramétrages communs à TOUS les élément
 
 Pour ajouter des appareils, il faut ajouter à la suite de sections : 
 ```
-[salon]
+[comptable]
 type=friend
 username=salon
 qualify=no
-secret=salon_password
+secret=compta_password
 host=dynamic
-context=maison
+context=WoodyToys
 language=fr
 
 [bureau]
@@ -73,10 +73,22 @@ username=bureau
 qualify=no
 secret=bureau_password
 host=dynamic
-context=maison
+context=WoodyToys
 language=fr
 ```
-Cet exemple va créer 2 softphones, les noms entre [] sont évidemment modifiables ainsi que la variable "secret" et "context". La variable "host" est dynamic dans notre exemple car on ne connait pas son adresse ip mais en temps normal, indiquez l'ip de l'appareil correspondant.
+Cet exemple va créer 2 softphones, les noms entre [] sont évidemment modifiables ainsi que la variable "secret". La variable "host" est dynamic dans notre exemple car on ne connait pas son adresse ip mais en temps normal, indiquez l'ip de l'appareil correspondant.  
+
+La variable "context" doit être commune car elle servira à programmer les extensions. Qu'est-ce qu'un contexte ? De manière grossière, il s'agit de l'association d'un numéro de téléphone à une commande asterisk.  
+
+Pour l'heure nous allons nous contenter de faire correspondre le numéro 11 à comptable et 12 pour bureau. Cela se fait en écrasant le contenu de ```/etc/asterisk/extensions.conf``` par les informations suivantes :
+```
+[WoodyToys]
+exten => 11,1,Dial(SIP/comptable)
+exten => 12,1,Dial(SIP/bureau)
+```
+Chaque extension commence par une série de chiffre à composer sur l'un des cadrant pour déclencher l'extension. Le second paramètre est une priorité car une extension peut être un véritable script composé de plusieurs lignes. Enfin le dernier paramètre est une macro Asterisk, ici Dial, qui va composer le numéro SIP d'un des deux téléphones.  
+
+
 ### Sources
 * https://www.idtexpress.com/fr/blog/saving-wholesale-voip-termination/
 * https://artisan.karma-lab.net/comment-mettre-place-sa-telephonie-grace-a-asterisk
