@@ -1,5 +1,5 @@
 # **Menu**
- * Schéma global
+ * [Schéma global](https://github.com/DeDryverC/Projet-Admin-II/wiki/Schéma-de-l'architecture-du-réseau)
 ## Service DNS
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-DNS)
 * Config
