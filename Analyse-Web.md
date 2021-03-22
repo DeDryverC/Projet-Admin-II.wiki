@@ -20,17 +20,23 @@ Il faut trouver une solution pour stocker et permettre soit aux employé ou aux 
 > HTTPS est l'un des protocole les plus utilisé et fiable.
 
 ### Choix du Proxy : 
-* protocole Proxy HTTP : 
-> Se place coté client donc aucune main mise dessus.
+* Proxy HTTP : 
+> Couche de sécurité supplémentaire, Permet de réguler l'accès a des sites qui ne sont pas utile pour le travail. Eviter le fichier de log.
+* Proxy transparent:
+> Proxy situé entre les PCs et le modem routeur, permet d'avoir une trace complète des données, pas l'idéal niveau vie privé.
+* Cache proxy:
+> Permet de garder en mémoire les serveurs récemment visitée, et permet une économie de la bande passante.
+* Serveur proxy FTP:
+> Même chose que pour le proxy HTTP sauf que lui va s'occuper des protocoles FTP (upload, download...)
 * Reverse Proxy : 
-> Améliore la sécurité du reseau web, ainsi que les performances et la fiabilité.
+> Améliore la sécurité du réseau web, ainsi que les performances et la fiabilité. S'occupe des données entrantes, il va router les différentes demandes entrante sur le bon serveur, il a de plus une fonction serveur cache aux connections entrante (pratique si on héberge un site web sur le réseau).
 
 
 
 ## Solution choisie :
 ### Serveur Apache HTTPS.
 Notre client utilise MySQL, PHP donc même si Gninx est plus rapide, il est préférable de choisir un outil avec une meilleure compatibilité avec les technologies déjà en place. Nous allons donc choisir Apache car il est utilisé sur système Linux donc une licence gratuite qui permettrais de ne pas acheter de licence Windows dans le cas ou nous utiliserons IIS, et par rapport a Gninx, Apache a plus d'avantage sur Linux la ou Gninx a un peu de retard.
-Pour de meilleurs performances et une meilleure sécurité, il serait préférable de mettre en place un reverse Proxy.
+Nous allons utiliser un reverse proxy car, premièrement il y a un avantage car nous allons mettre en place un site web qui passera dans les serveurs de l'entreprise, et grâce au cache du reverse proxy, les utilisateurs de ses sites web auront plus de facilité a se connecter rapidement aux sites. De plus, nous allons avoir plusieurs type de services et serveurs, il va falloir bien "router" toutes les données entrante, et le reverse proxy permet de mettre cela en place.
 
 ### Mise en place de la solution : 
 Installation d'Apache.
@@ -42,3 +48,9 @@ Configurer le serveur.
 
 Sécurité : 
 Mise en place d'un reverse Proxy
+
+***
+
+## Sources:
+https://kinsta.com/fr/blog/nginx-vs-apache/
+https://waytolearnx.com/2018/12/difference-entre-iis-et-apache.html
