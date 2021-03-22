@@ -59,7 +59,7 @@ Nous allons utiliser un reverse proxy car, premièrement il y a un avantage car 
 * Relancer le serveur Apache.
 * Editer la page php /var/www/html/
 
-** Mise en place du Proxy **:
+**Mise en place du Proxy** :
 * Avoir Apache,
 * Activer les 2 modules proxy et proxy_http
 * Redémarrer apache.
