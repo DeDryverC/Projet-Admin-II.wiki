@@ -1,13 +1,13 @@
 ## Besoins Techniques
 Le client a besoin d'un serveur DNS qui fera office de SOA Externe pour permettre aux postes de l'entreprise d'accéder aux sites web internes et externes
 ## Solutions possibles
-1. BIND9: 
+### 1. BIND9: 
  Bind9 est le serveur dns standard. Il est gratuit et distribué avec la plupart des distributions Linux, c'est le serveur DNS le plus déployé. Il prend en charge DNSSEC, IpV6 et RRL.
-2. dnsmasq: 
+### 2. dnsmasq: 
  Dnsmasq est un forwarder DNS léger, facile a configurer et fait pour offrir des services DNS a des réseaux de petite taille. Il prend en charge l'IpV6 et DNSSEC.
-3. PowerDNS: 
+### 3. PowerDNS: 
  PowerDNS est un serveur DNS gratuit avec plusieurs backend de stockage de données et de fonctionnalités d'équilibrage de charge. Les serveurs autoritaires et récursifs sont implémentés à travers différentes applications.
-4. Unbound
+### 4. Unbound
  Unbound est un serveur DNS récursif et cache conçu pour la haute performance. Il utilise le DNS-Over-TLS et est multiplaterformes
 
 ### Comparatif
