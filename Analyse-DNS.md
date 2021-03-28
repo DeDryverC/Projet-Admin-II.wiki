@@ -2,31 +2,18 @@
 Le client a besoin d'un serveur DNS qui fera office de SOA Externe pour permettre aux postes de l'entreprise d'accéder aux sites web internes et externes
 ## Solutions possibles
 1. BIND9: 
- + OpenSource
- + IPv6
- + DNSSEC
- + RRL
+ Bind9 est le serveur dns standard. Il est gratuit et distribué avec la plupart des distributions Linux, c'est le serveur DNS le plus déployé. Il prend en charge DNSSEC, IpV6 et RRL.
 2. dnsmasq: 
- + OpenSource
- + IPv6 
- + Lightweight
- + DNSSEC
+ Dnsmasq est un forwarder DNS léger, facile a configurer et fait pour offrir des services DNS a des réseaux de petite taille. Il prend en charge l'IpV6 et DNSSEC.
 3. PowerDNS: 
- + OpenSource
- + IPv6
- + Low memory
- + DNSSEC
+ PowerDNS est un serveur DNS gratuit avec plusieurs backend de stockage de données et de fonctionnalités d'équilibrage de charge. Les serveurs autoritaires et récursifs sont implémentés à travers différentes applications.
 4. Unbound
- + OpenSource
- + Peut DNSSEC mais avec un module
+ Unbound est un serveur DNS récursif et cache conçu pour la haute performance. Il utilise le DNS-Over-TLS et est multiplaterformes
 
 ### Comparatif
-| Solution  | Avantages | Inconvenients |
-| ---| ---|---|
-|Bind9|-Documentation très complète car le plus utilisé au monde<br/> -prend en charge IpV6<br/> -prend en charge DNSSEC donc avantage de sécurité <br/> -Utilise RRL qui sert de défense contre les DDOS |-Relativement lourd donc ne convient pas pour les petites machines |
-| dnsmasq| -Prend en charge Ipv6<br/>-Bien pour des petits réseaux<br/> -Léger<br/> -Implémente DNSSEC |-Ne sert que de résolveur|
-|PowerDNS|-Ne demande pas beaucoup de mémoire<br/> -prend en charge DNSSEC<br/> -Peut utiliser plusieurs processeurs<br/> -Supporte Ipv6|- Pas vraiment d'inconvénient|
-|Unbound|-DNS léger<br/> -Permet au client de chiffrer ses communications avec le DNS-over-TLS<br/> -multiplateformes|-Peut implémenter DNSSEC mais cela nécessite un module supplémentaire|
+| Solution  | Sécurité | Services | IpV6 | Autres |
+|---|---|---|---|
+
 
 ## Solution choisie
 ### BIND9 :
