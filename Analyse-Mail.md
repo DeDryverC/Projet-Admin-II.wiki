@@ -7,16 +7,15 @@ L'entreprise veut fournir a chacun des ses employés une adresse mail d'un forma
 * Sendmail : Ce service est un MTA classique supportant multiple sortes de transfert de mails, il est portable, flexible et facile a configurer mais son utilisation se fait de plus en plus rare.
 
 ### Comparatif
-| Solution| Avantages | Inconvénients |
-|--- |--- | ---|
-|Exim | -Beaucoup de méthode d'authentification<br/> -Généralement déjà distribué avec linux<br/> -Configuration flexible<br/> -Evolutivité<br/> -Antispam comprit dedans |-Opérations de file d'attente lentes<br/>|
-|Postfix | -Orienté sécurité<br/> -Compatible avec sendmail<br/> -Marche bien avec des files d'attente élevées<br/> -Développement actif<br/> -Antispam comprit dedans | -Difficile à configurer|
-|Sendmail |-Portable<br/> -Flexible<br/>| -Difficile a customiser<br/> -Mécanisme de sécurité inadéquat<br/> -Presque plus utilisé dans le monde|
+| Solution| Facilité et flexibilité de configuration| Sécurité | Evolutivité | Autres|
+|--- |--- | ---| --- | ---|
+|Exim | -Configuration flexible <br/> -Déjà installé sur les systèmes debian<br/> | -Antispam comprit<br/> | -Communauté et développement actif <br/>| / |
+|Postfix | -Compatible Sendmail<br/> -Beaucoup de paramètres | -Architecture orientée sécurité<br/> -Antispam possible à ajouter<br/> | -Développement actif<br/> -Excellente documentation<br/> | Grande capacité sur les files d'attente chargées| 
+|Sendmail |-Portable<br/> -Flexible<br/> -Difficile a customiser<br/>|  -Mécanisme de sécurité inadéquat<br/> |-Presque plus utilisé dans le monde| /|
 
 ## Solution choisie
-### Exim : 
-Exim est en effet déjà disponible sur les systèmes debian et sa configuration est relativement aisée. Sa documentation est complète et son architecture est flexible. De plus exim continue de recevoir des corrections de bug fréquemment et sa sécurité est élevée.
-
+### Postfix : 
+Postfix est très complet, il possède une architecture orientée sécurité, ce qui est un de nos besoins. De plus Postfix est entouré d'une communauté très active et d'une excellente documentation (bien que les autres soient aussi bien documenté, celle de postfix nous convient mieux), ce qui fait de lui le candidat idéal comme serveur mail pour notre réseau.
 
 ## Etapes de configuration
 - [] 
