@@ -11,16 +11,17 @@ Le client a besoin d'un serveur DNS qui fera office de SOA Externe pour permettr
  Unbound est un serveur DNS récursif et cache conçu pour la haute performance. Il utilise le DNS-Over-TLS et est multiplaterformes
 
 ### Comparatif
-| Solution  | Sécurité | Services | IpV6 | Autres |
-|---|---|---|---|
+| Solution  | Sécurité | IpV6 | Autres | Inconvénients
+|---|---|---|---|---|
+|Bind9|-DNSSEC<br/> -RLL contre défense contre les DDOS|Oui|Documentation très complète car c'est le plus utilisé au monde|-Il est relativement lourd|
+|dnsmasq|-DNSSEC|Oui|-léger<br/> -Bien pour les petits réseaux| -Ne sert que de résolveur|
+|PowerDNS|-DNSSEC|Oui|-Ne demande pas beaucoup de mémoire<br/> -Peut utiliser plusieurs processeurs|/|
+|Unbound|-DNSSEC<br/> -DNS-over-TLS|Oui|/|-Nécessite un module supplémentaire pour installer DNSSEC|
 
 
 ## Solution choisie
 ### BIND9 :
-- Il couvre toutes les fonctionnalités DNS de base
-- Gratuit et distribué avec debian
-- Nous n'avons pas besoin d'API car pas besoin d'automatisation de la configuration
-- Il peut implémenter DNSSEC
+Nous avons choisi bind9 car il couvre toutes les fonctionnalités DNS de base, de plus il est gratuit et disponible sous la plupart des distributions linux. Sa sécurité est renforcée et le risque de DDOS amoindri de par ses technologies, ce qui correspond parfaitement a ce que nous recherchons pour le client.
 
 ## Etapes de configuration
 - [ ] Installer bind9 avec apt
