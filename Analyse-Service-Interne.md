@@ -2,7 +2,7 @@
 
 Nous allons avoir besoin de mettre en place:
 
-* (Un plan d'adressage IP interne)[https://github.com/DeDryverC/Projet-Admin-II/wiki/Schéma-de-l'architecture-du-réseau]
+* [Un plan d'adressage IP interne](https://github.com/DeDryverC/Projet-Admin-II/wiki/Schéma-de-l'architecture-du-réseau)
 * Mise en place d'un SOA interne 
 * Mise en place d'un résolveur interne
 * Gestion interne d'identité du personnel
