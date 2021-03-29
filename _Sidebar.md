@@ -21,9 +21,8 @@
 * Config
 * Doc
 * Sécurité
-## Gestion interne
+## Service interne
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Service-Interne)
-* [Installation](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
 * Config
 * Doc
 * Sécurité
