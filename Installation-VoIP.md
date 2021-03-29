@@ -4,7 +4,7 @@ Pour installer Asterisk sur une machine Debian (ainsi que des messages vocaux en
 ```
 aptitude install asterisk asterisk-config asterisk-prompt-fr-proformatique
 ```
-désormais Asterisk est prêt à être lancé dans le dossier ```\etc\asterisk```
+Désormais Asterisk est prêt à être lancé dans le dossier ```\etc\asterisk```
 MAIS configurons-le d'abord, allez dans ce dossier et écrasez le fichier sip.conf avec la configuration suivante :
 ```
 [general]
@@ -44,6 +44,8 @@ Pour l'heure nous allons nous contenter de faire correspondre le numéro 11 à c
 exten => 11,1,Dial(SIP/comptable)
 exten => 12,1,Dial(SIP/bureau)
 ```
-Chaque extension commence par une série de chiffre à composer sur l'un des cadrant pour déclencher l'extension. Le second paramètre est une priorité car une extension peut être un véritable script composé de plusieurs lignes. Enfin le dernier paramètre est une macro Asterisk, ici Dial, qui va composer le numéro SIP d'un des deux téléphones.  
+Chaque extension commence par une série de chiffre à composer sur l'un des cadrants pour déclencher l'extension. Le second paramètre est une priorité car une extension peut être un véritable script composé de plusieurs lignes. Enfin le dernier paramètre est une macro Asterisk, ici Dial, qui va composer le numéro SIP d'un des deux téléphones.  
 
-Nous pouvons effectuer nos premiers tests. Premièrement, arrêter le service asterisk ```/etc/init.d/asterisk stop```puis le démarrer en debug mode avec la commande suivante : ```asterisk -cvvv```  
+Nous pouvons effectuer nos premiers tests. Premièrement, arrêter le service asterisk  ```/etc/init.d/asterisk stop``` puis le démarrer en debug mode avec la commande suivante : ```asterisk -cvvv```  
+
+
