@@ -22,7 +22,7 @@
 * Doc
 * Sécurité
 ## Gestion interne
-* [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-gestion-interne)
+* [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Service-Interne)
 * [Installation](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
 * Config
 * Doc
