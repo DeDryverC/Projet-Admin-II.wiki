@@ -10,6 +10,10 @@ Nous allons avoir besoin de mettre en place:
 
 # Les différentes possibilités:
 
+## SOA et resolveurs: les différents comparatifs se retrouvent sur [cette analyse DNS](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-DNS)
+
+## ERP : les différents comparatifs se retrouvent sur [cette analyse Web](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Web)
+
 
 # Solution choisie:
 
