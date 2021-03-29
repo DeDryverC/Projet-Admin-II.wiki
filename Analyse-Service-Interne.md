@@ -16,6 +16,9 @@ Les différents comparatifs se retrouvent sur [cette analyse DNS](https://github
 ## ERP : 
 Les différents comparatifs se retrouvent sur [cette analyse Web](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Web)
 
+## Gestion d'identité:
+Faire des compte différents et faire des accès
+
 
 # Solution choisie:
 
