@@ -63,7 +63,8 @@ Les solutions choisies pour le ERP et le SOA se trouvent dans leurs analyses res
 Pour la solution du IAM, nous allons choisir Keycloak car premièrement il est open source, bien documenté et plus facile a prendre en main que ses compétiteurs. De plus il est léger et permet d'avoir un système assez sécurisé pour notre entreprise.
 
 
-https://www.access-manager.net/gestion-des-identites-les-cles-pour-comprendre/#:~:text=En%20utilisant%20la%20solution%20IAM,à%20de%20nombreux%20comptes%20utilisateurs.
+Source :
+* [access-manager.net](https://www.access-manager.net/gestion-des-identites-les-cles-pour-comprendre/#:~:text=En%20utilisant%20la%20solution%20IAM,à%20de%20nombreux%20comptes%20utilisateurs.)
 
-https://www.digitalberry.fr/iam-comparatif-des-outils-open-source/
+* [digitalberry.fr](https://www.digitalberry.fr/iam-comparatif-des-outils-open-source/)
 
