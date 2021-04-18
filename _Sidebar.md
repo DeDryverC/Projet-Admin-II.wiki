@@ -9,7 +9,7 @@
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Web)
 * Config
 * Doc
-* Sécurité
+* [Sécurité](https://github.com/DeDryverC/Projet-Admin-II/wiki/Sécurité-web)
 ## Service Mail
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Mail)
 * Config
