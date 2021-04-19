@@ -1,23 +1,23 @@
 ## Besoins Techniques
-Un serveur IPBX, des appareils inclus dans l'adressage ip employant le réseau.
+Un serveur pouvant installer Asterisk, des appareils inclus dans l'adressage ip employant le réseau.
 ### Le service doit répondre aux objectifs suivants:
-ouvriers:
+Ouvriers:
 - poste dans le hangar et dans l'atelier pour joindre les départements internes
 
-secrétaire:  
+Secrétaire:  
 - pc et softphone, elle doit être joignable par tout le monde
 
-service comptable:  
+Service comptable:  
 - 2 bureaux 
 - un numéro unique pour joindre le premier comptable disponible 
 - un numéro spécifique par bureau
 - peut joindre tout le monde sauf directeur
 
-commerciaux:
+Commerciaux:
 - un seul bureau, peut joindre tout le monde sauf directeur
 - ont des smartphones pour communiquer en déplacement
 
-direction:
+Direction:
 - un numéro qui peut joindre TOUT le monde mais pour y accéder il faut transiter par la secrétaire
 ***
 
@@ -30,15 +30,14 @@ configurer les 2 serveurs de téléphonie pour se contacter en interne avec nouv
 ### Comparatif
 | Solution  | Avantages | Inconvenients |
 | ---| ---|---|
-|Asterisk|||
-|Elastix|||
-|SIPfoundry|||
-|FreePBX||
+|Asterisk|- Logiciel très populaire<br/> - Il est open source <br/> - permet de créer des solutions uniques sur mesure <br/> - Il possède une large gamme de contenu|Plus difficile à maintenir sur le long terme avec une entreprise grandissante|
+|SIPfoundry|- Propose les mêmes fonctionnalités que Asterisk|Les paquets de support professionnel sont payants|
+|FreePBX|- Se base sur Asterisk <br/> - Utilise une interface graphique |- Doit être installé via une image ISO (CD/USB) <br/> - |
 
 ## Solution choisie
 Asterisk:  
 Leader depuis sa création en 1999,c'est le service VoIP le plus répandu sur le marché. Il est souple, totalement libre de droits, possède un contenu évoluant chaque année.  
-De nombreuses solutions propriétaires ou libres de droits sont basées sur Asterisk.
+De nombreuses solutions propriétaires ou libres de droits sont basées sur Asterisk. Il permet de fournir un service entièrement personalisé pour le VoIP.
 
 
 ### Sources
