@@ -52,7 +52,7 @@ Nous allons utiliser un reverse proxy car, premièrement il y a un avantage car 
 
 **Si utilisation de PHP** :
 * Mettre a jour le cache d'entrepôt
-* Ajouter SURY.
+* Ajouter SURY. ( package PHP)
 * Remettre a jour le cache.
 * Installer PHP
 * Installer les modules apache-php
@@ -72,6 +72,10 @@ Sécurité :
 Mise en place d'un reverse Proxy
 
 ***
+
+|Serveurs|Apache|Nginx|IIS-Windows|  
+|--------|------|-----|-----------|
+| 
 
 ## Sources:
 * https://kinsta.com/fr/blog/nginx-vs-apache/
