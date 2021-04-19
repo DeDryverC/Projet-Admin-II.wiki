@@ -10,9 +10,12 @@
 ### Utiliser HTTPS avec un certificat 
 Utiliser HTTPS permettra de s'assurer que la connexion entre le client et le serveur sera sécurisée tout le long de celle-ci. Cela empêche donc que les communications soient interceptées entre le client et le serveur, réglant donc une de nos menaces.
 De plus OVH fournit un certificat HTTPS gratuit pour les vps : https://www.ovh.com/world/ssl-gateway/
-### Fichiers protégés (droits d’utilisateurs, d’accès). Cela permet aussi de s'assurer qu'un tiers ne puisse comprendre les données échangées
-### BDD pas accessible
-### Permissions d’accès du serveur a la DB minimales
+
+### Fichiers protégés (droits d’utilisateurs, d’accès).
+
+### BDD le moins accessible possible
+Pour que la base de donnée soit le sécurisée au maximum, il faut qu'il y aie le moins d'accès possible à celle-ci, cela veut dire que les droits d'accès seront donnés au serveur web pour accéder uniquement la ou il a besoin pour récupérer ou modifier des informations.
+
 ### Formulaires sécurisés
 Les formulaires menant à une requête vers la base de données seront protégés par des paramètres, qui permettront de créer les requêtes sans concaténer de strings, et donc de protéger notre base de donnée de ce genre d'attaques. 
 En plus de cela il faudra faire attention aux entrées d'utilisateurs qui pourraient paraitre suspicieuses, cela peut se faire en vérifiant si des caractères spéciaux ne se trouveraient pas là ou ils devraient être ou empêcher l'insertion d'espaces ou de lignes là ou il ne devrait pas y en avoir.
