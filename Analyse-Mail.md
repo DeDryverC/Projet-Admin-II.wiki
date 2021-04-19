@@ -24,7 +24,7 @@ Postfix est très complet, il possède une architecture orientée sécurité, ce
 - [ ] Il est possible d'envoyer des mails entre les personnes de l'entreprise
 - [ ] Il est possible d'envoyer des mails depuis n'importe quelle adresse vers une adresse de l'entreprise
 - [ ] Il est possible d'envoyer un mail depuis une adresse de l'entreprise vers l'extérieur
-(bonus)
+ <br/>(bonus)
 - [ ] Un webmail est configuré et utilisable en plus de pop/imap
 - [ ] Les boites mail sont liées à un annuaire
 - [ ] Le service mail fonctionne aussi en IPv6
