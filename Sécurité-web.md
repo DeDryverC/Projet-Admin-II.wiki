@@ -12,6 +12,7 @@ Utiliser HTTPS permettra de s'assurer que la connexion entre le client et le ser
 De plus OVH fournit un certificat HTTPS gratuit pour les vps : https://www.ovh.com/world/ssl-gateway/
 
 ### Fichiers protégés (droits d’utilisateurs, d’accès).
+Configurer des permissions et des privilèges adaptées pour les utilisateurs joue un rôle important dans la sécurisation du serveur. Si n'importe quel compte possède toutes les permissions et que quelqu'un arrive a en prendre contrôle à travers le réseau, cette personne malveillante aura accès à toutes les données et libre à lui de faire ce qu'il voudra. C'est pourquoi les permissions d'accès a la base de données et aux fichiers du web doivent être mises au minimum.
 
 ### BDD le moins accessible possible
 Pour que la base de donnée soit le sécurisée au maximum, il faut qu'il y aie le moins d'accès possible à celle-ci, cela veut dire que les droits d'accès seront donnés au serveur web pour accéder uniquement la ou il a besoin pour récupérer ou modifier des informations.
@@ -27,3 +28,4 @@ https://www.greycampus.com/opencampus/ethical-hacking/web-server-and-its-types-o
 https://www.toptal.com/security/10-most-common-web-security-vulnerabilities#:~:text=The%20top%2010%20internet%20security%20threats%20are%20injection%20and%20authentication,insecure%20components%2C%20and%20unfiltered%20redirects.
 https://www.one.com/fr/securite-de-site-web
 https://www.hacksplaining.com/prevention/sql-injection
+https://blog.avast.com/create-a-secure-web-server-avast
