@@ -18,16 +18,16 @@ L'entreprise veut fournir a chacun des ses employés une adresse mail d'un forma
 Postfix est très complet, il possède une architecture orientée sécurité, ce qui est un de nos besoins. De plus Postfix est entouré d'une communauté très active et d'une excellente documentation (bien que les autres soient aussi bien documenté, celle de postfix nous convient mieux), ce qui fait de lui le candidat idéal comme serveur mail pour notre réseau. Nous couplerons Postfix avec Dovecot pour le coté POP/IMAP.
 
 ## Etapes de configuration
-- [] Chaque employé possède son adresse mail
-- [] L'adresse contact@wtX.ephec-ti.be existe
-- [] Les boites liées à cette adresse sont consultables depuis le fichier mailbox du serveur, depuis l'entreprise et depuis n'importe ou
-- [] Il est possible d'envoyer des mails entre les personnes de l'entreprise
-- [] Il est possible d'envoyer des mails depuis n'importe quelle adresse vers une adresse de l'entreprise
-- [] Il est possible d'envoyer un mail depuis une adresse de l'entreprise vers l'extérieur
+- [ ] Chaque employé possède son adresse mail
+- [ ] L'adresse contact@wtX.ephec-ti.be existe
+- [ ] Les boites liées à cette adresse sont consultables depuis le fichier mailbox du serveur, depuis l'entreprise et depuis n'importe ou
+- [ ] Il est possible d'envoyer des mails entre les personnes de l'entreprise
+- [ ] Il est possible d'envoyer des mails depuis n'importe quelle adresse vers une adresse de l'entreprise
+- [ ] Il est possible d'envoyer un mail depuis une adresse de l'entreprise vers l'extérieur
 (bonus)
-- [] Un webmail est configuré et utilisable en plus de pop/imap
-- [] Les boites mail sont liées à un annuaire
-- [] Le service mail fonctionne aussi en IPv6
+- [ ] Un webmail est configuré et utilisable en plus de pop/imap
+- [ ] Les boites mail sont liées à un annuaire
+- [ ] Le service mail fonctionne aussi en IPv6
 
 
 ### Sources
