@@ -7,12 +7,15 @@
 
 ## Solutions
 
-### Utiliser HTTPS
-Utiliser HTTPS permettra de s'assurer que la connexion entre le client et le serveur sera sécurisée tout le long de celle-ci
+### Utiliser HTTPS avec un certificat 
+Utiliser HTTPS permettra de s'assurer que la connexion entre le client et le serveur sera sécurisée tout le long de celle-ci. Cela empêche donc que les communications soient interceptées entre le client et le serveur, réglant donc une de nos menaces.
+De plus OVH fournit un certificat HTTPS gratuit pour les vps : https://www.ovh.com/world/ssl-gateway/
 ### Fichiers protégés (droits d’utilisateurs, d’accès). Cela permet aussi de s'assurer qu'un tiers ne puisse comprendre les données échangées
 ### BDD pas accessible
 ### Permissions d’accès du serveur a la DB minimales
 ### Formulaires sécurisés
+Les formulaires menant à une requête vers la base de données seront protégés par des paramètres, qui permettront de créer les requêtes sans concaténer de strings, et donc de protéger notre base de donnée de ce genre d'attaques. 
+En plus de cela il faudra faire attention aux entrées d'utilisateurs qui pourraient paraitre suspicieuses, cela peut se faire en vérifiant si des caractères spéciaux ne se trouveraient pas là ou ils devraient être ou empêcher l'insertion d'espaces ou de lignes là ou il ne devrait pas y en avoir.
 
 
 
@@ -20,3 +23,4 @@ https://www.webgaga.fr/pourquoi-passer-au-https/#:~:text=C%27est%20la%20raison%2
 https://www.greycampus.com/opencampus/ethical-hacking/web-server-and-its-types-of-attacks
 https://www.toptal.com/security/10-most-common-web-security-vulnerabilities#:~:text=The%20top%2010%20internet%20security%20threats%20are%20injection%20and%20authentication,insecure%20components%2C%20and%20unfiltered%20redirects.
 https://www.one.com/fr/securite-de-site-web
+https://www.hacksplaining.com/prevention/sql-injection
