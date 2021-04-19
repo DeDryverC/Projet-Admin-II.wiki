@@ -19,3 +19,4 @@ Utiliser HTTPS permettra de s'assurer que la connexion entre le client et le ser
 https://www.webgaga.fr/pourquoi-passer-au-https/#:~:text=C%27est%20la%20raison%20pour,en%20place%20du%20protocole%20HTTPS.
 https://www.greycampus.com/opencampus/ethical-hacking/web-server-and-its-types-of-attacks
 https://www.toptal.com/security/10-most-common-web-security-vulnerabilities#:~:text=The%20top%2010%20internet%20security%20threats%20are%20injection%20and%20authentication,insecure%20components%2C%20and%20unfiltered%20redirects.
+https://www.one.com/fr/securite-de-site-web
