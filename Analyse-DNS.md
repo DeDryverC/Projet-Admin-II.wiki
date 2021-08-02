@@ -11,8 +11,7 @@ Pour le DNS public nous auront donc besoin d'un DNS externe qui prendra en charg
 
 **PowerDNS**: PowerDNS est un serveur DNS gratuit avec plusieurs backend de stockage de données et de fonctionnalités d'équilibrage de charge. Les serveurs autoritaires et récursifs sont implémentés à travers différentes applications.
 
-# ## **Unbound**: 
- Unbound est un serveur DNS récursif et cache conçu pour la haute performance. Il utilise le DNS-Over-TLS et est multiplateformes.
+**Unbound**: Unbound est un serveur DNS récursif et cache conçu pour la haute performance. Il utilise le DNS-Over-TLS et est multiplateformes.
 
 ### Comparatif
 | Solution  | Sécurité |Utilisation(s)| IpV6 | Autres | Inconvénients
