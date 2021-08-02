@@ -1,7 +1,7 @@
 ## Besoins Techniques
 L'entreprise veut fournir a chacun des ses employés une adresse mail d'un format donné. Elle veut également disposer d'adresses mail génériques qui redirigeront le courriel vers différents services, a savoir contact@woodytoys.be et b2b@woodytoys.be . Les employés auront accès a leur courriel depuis un client mail classique mais pourront également y avoir accès à l'extérieur de l'entreprise
 
-Les besoins sont donc:
+Les besoins techniques sont donc:
 1. Mettre en place un serveur mail SMTP et un serveur POP/IMAP pour permettre à l'utilisateur d'envoyer, de télécharger et de consulter ses mails.
 2. Mettre en place la sécurité et l'intégrité des mails à l'aide de logiciels de filtrage ainsi que la sécurisation du transfert avec chiffrement et traçage des mails
 3. Fournir une adresse mail à chaque employé et effectuer les redirections adéquates pour le secrétariat et les commerciaux
