@@ -3,15 +3,16 @@ L'entreprise veut fournir a chacun des ses employés une adresse mail d'un forma
 
 Les besoins techniques sont donc:
 1. Mettre en place un serveur mail SMTP et un serveur POP/IMAP pour permettre à l'utilisateur d'envoyer, de télécharger et de consulter ses mails.
-2. Mettre en place la sécurité et l'intégrité des mails à l'aide de logiciels de filtrage ainsi que la sécurisation du transfert avec chiffrement et traçage des mails
-3. Fournir une adresse mail à chaque employé et effectuer les redirections adéquates pour le secrétariat et les commerciaux
+1. Mettre en place la sécurité et l'intégrité des mails à l'aide de logiciels de filtrage ainsi que la sécurisation du transfert avec chiffrement et traçage des mails
+1. Fournir une adresse mail à chaque employé et effectuer les redirections adéquates pour le secrétariat et les commerciaux
 
 ## Solutions possibles
-
-* Exim : Exim est en ce moment le MTA par défaut sur les systemes Debian/Linux, il est configurable a souhaits et possède des fonctionnalités qui manquent sur certains MTA.
-* Postfix : Ce MTA est est une alternative a Sendmail, Postfix essaie d'être rapide, facile à administrer et sécurisé. De l'extérieur il ressemble a Sendmail mais il est intrinsèquement différent.
-* Sendmail : Ce service est un MTA classique supportant multiple sortes de transfert de mails, il est portable, flexible et facile a configurer mais son utilisation se fait de plus en plus rare.
-
+### Pour la partie SMTP
+1. Exim : Exim est en ce moment le MTA par défaut sur les systemes Debian/Linux, il est configurable a souhaits et possède des fonctionnalités qui manquent sur certains MTA.
+1. Postfix : Ce MTA est est une alternative a Sendmail, Postfix essaie d'être rapide, facile à administrer et sécurisé. De l'extérieur il ressemble a Sendmail mais il est intrinsèquement différent.
+1. Sendmail : Ce service est un MTA classique supportant multiple sortes de transfert de mails, il est portable, flexible et facile a configurer mais son utilisation se fait de plus en plus rare.
+### Pour la partie POP/IMAP
+1. Dovecot: Dovecot est un serveur POP/IMAP destiné aux systèmes Linux et avec comme premier objectif la sécurité. Il est le leader mondial des serveurs mail POP/IMAP avec 57,16% du marché. Il existe des alternatives mais dans le cas de ce projet dovecot est la solution qui semble la plus logique.
 ### Comparatif
 | Solution| Facilité et flexibilité de configuration| Sécurité | Evolutivité | Autres|
 |--- |--- | ---| --- | ---|
@@ -41,3 +42,4 @@ https://dade2.net/7-best-linux-mail-servers/
 https://www.slant.co/versus/4995/4996/~exim_vs_postfix
 https://blog.mailtrap.io/postfix-sendmail-exim/#:~:text=Sendmail%20is%20a%20poor%20competitor,handles%20queuing%20better%20and%20faster.
 https://linuxhint.com/postfix_vs_sendmail/
+https://fr.wikipedia.org/wiki/Dovecot
