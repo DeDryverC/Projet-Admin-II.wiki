@@ -37,7 +37,7 @@ Il faut donc trouver et installer un serveur qui va gérer la mise en place des 
 
 ## Solution choisie :
 ### Serveur Apache HTTPS.
-Notre client utilise MySQL, PHP donc même si Gninx est plus rapide, il est préférable de choisir un outil avec une meilleure compatibilité avec les technologies déjà en place. Nous allons donc choisir Apache car il est utilisé sur système Linux donc une licence gratuite qui permettrais de ne pas acheter de licence Windows dans le cas ou nous utiliserons IIS, et par rapport a Gninx, Apache a plus d'avantage sur Linux la ou Gninx a un peu de retard.
+Notre client utilise MySQL, PHP donc même si Nginx est plus rapide, il est préférable de choisir un outil avec une meilleure compatibilité avec les technologies déjà en place. Nous allons donc choisir Apache car il est utilisé sur système Linux donc une licence gratuite qui permettrais de ne pas acheter de licence Windows dans le cas ou nous utiliserons IIS, et par rapport a Nginx, Apache a plus d'avantage sur Linux la ou Nginx a un peu de retard.
 Nous allons utiliser un reverse proxy car, premièrement il y a un avantage car nous allons mettre en place un site web qui passera dans les serveurs de l'entreprise, et grâce au cache du reverse proxy, les utilisateurs de ses sites web auront plus de facilité a se connecter rapidement aux sites. De plus, nous allons avoir plusieurs type de services et serveurs, il va falloir bien "router" toutes les données entrante, et le reverse proxy permet de mettre cela en place.
 
 ### Mise en place de la solution : 
