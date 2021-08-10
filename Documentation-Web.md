@@ -20,8 +20,19 @@ Dans le dossier Web public on trouve le DockerFile du service ainsi que 2 dossie
 # Maintenance
 
 ## Mise a jour des différents logiciels
-**Apache** pour mettre apache a jour il suffit simplement d'effectuer la commande suivante: 
-```apt-get install apache2```
+#### Apache
+Pour mettre apache a jour il suffit simplement d'effectuer les commandes suivantes: 
+```
+sudo service apache2 stop 
+sudo apt-get update && sudo apt-get upgrade
+apt-get install apache2
+```
+#### MySql
+Il faut d'abord stopper le service avec ```service mysqld stop```, ensuite mettre a jour apt avec ```sudo apt-get update && sudo apt-get upgrade```
+et pour finir on update mysql avec ```sudo apt-get install mysql-server```
+On peut ensuite rallumer le service.
+On peut également faire un backup du service avant d'upgrade pour être sur de ne perdre aucune donnée
+
 ## Ajout d'un nouveau site
 
 # Troubleshooting et erreurs fréquentes
