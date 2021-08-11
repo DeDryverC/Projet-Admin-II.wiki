@@ -19,6 +19,26 @@ Dans le dossier Web public on trouve le DockerFile du service ainsi que 2 dossie
 1. Le dossier www qui contient les fichiers html et php des deux sites de WoodyToys
 # Maintenance
 
+## Ajout/Retrait/Modification d'un site
+### Pour ajouter un site
+Il faut ajouter un fichier .conf pour configurer l'hôte virtuel du nouveau site dans le dossier /etc/apache2/sites-available de apache, ainsi que les fichiers du site même dans le dossier /var/www/woodytoys/[nom du site] .
+Il faut également ajouter le site dans le fichier de zone du DNS externe et lui attribuer un nom de domaine.
+Quand les fichiers sont au bon endroit il faut ensuite aller dans le dossier ou se trouve les fichiers et entrer les commandes suivantes:
+```
+a2ensite [fichier de configuration du nouveau site].conf
+service apache2 reload 
+```
+### Retirer un site
+Pour désactiver un site il faut aller dans le dossier ou se trouve les fichiers de configuration et effectuer les commandes suivantes:
+```
+a2dissite [fichier de configuration du site à retirer].conf
+service apache2 reload
+```
+Le site sera alors désactivé jusqu'au moment ou on le réactivera, et si l'on veut supprimer définitivement le site on peut également supprimer les fichiers de configuration, les fichiers du site et les records DNS liés au site.
+
+### Modification d'un site
+Pour modifier un site il suffit de modifier le fichier de configuration .conf ou encore de modifier les fichiers du site même, et de relancer le service avec ```service apache2 reload```
+
 ## Mise a jour des différents logiciels
 #### Apache
 Pour mettre apache a jour il suffit simplement d'effectuer les commandes suivantes: 
@@ -33,7 +53,14 @@ et pour finir on update mysql avec ```sudo apt-get install mysql-server```
 On peut ensuite rallumer le service.
 On peut également faire un backup du service avant d'upgrade pour être sur de ne perdre aucune donnée
 
-## Ajout d'un nouveau site
+
+
 
 # Troubleshooting et erreurs fréquentes
+## Troubleshooting
+* Dans le cas ou le serveur web ne fonctionnerait pas correctement, des informations a propos des erreurs pourraient se trouver dans 2 fichiers logs:
+1. /var/log/apache2/error.log
+1. /var/log/apache2/access.log
 
+* On peut également vérifier que le service tourne correctement en utilisant la commande ```sudo systemctl restart apache2``` ou avec ```sudo systemctl status apache2```
+* On peut tester la configuration du serveur apache avec ```sudo apache2ctl -t``` depuis le dossier /etc/apache2
