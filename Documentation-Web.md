@@ -70,3 +70,16 @@ On peut également faire un backup du service avant d'upgrade pour être sur de 
 * Erreur d'accès parce que le chemin précisé dans le paramètre Directory du fichier .conf n'est pas le bon chemin
 * Erreur d'accès car le site est en conflit avec la configuration par défaut 000-default.conf => il faut désactiver cette configuration avec ```a2dessite 000-default.conf```
 * Erreur car le port précisé dans la configuration est déjà utilisé, dans ce cas on peut utiliser ```sudo netstat -tulpn | grep LISTEN``` pour voir si le port est effectivement utilisé et voir quelle décision prendre si il y a bel et bien un conflit de ports
+
+# Sources
+https://upcloud.com/community/tutorials/fix-common-problems-apache2/
+https://www.a2hosting.com/kb/developer-corner/apache-web-server/viewing-apache-log-files
+https://docs.gandi.net/fr/simple_hosting/erreurs_courantes/apache.html
+https://www.digitalocean.com/community/tutorials/how-to-troubleshoot-common-apache-errors
+https://www.cyberciti.biz/faq/star-stop-restart-apache2-webserver/
+https://doc.ubuntu-fr.org/apache2
+https://httpd.apache.org/docs/2.4/vhosts/examples.html
+https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-18-04
+https://ostechnix.com/configure-apache-virtual-hosts-ubuntu-part-1/
+https://dev.mysql.com/doc/mysql-tutorial-excerpt/8.0/en/apache.html
+https://hub.docker.com/r/oberd/php-8.0-apache
