@@ -4,7 +4,7 @@
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-DNS)
 * Config
 * Doc
-* Sécurité
+* [Sécurité](https://github.com/DeDryverC/Projet-Admin-II/wiki/Sécurité-DNS)
 ## Service Web
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Web)
 * [Config](https://github.com/DeDryverC/Projet-Admin-II/wiki/Configuration-Web)
