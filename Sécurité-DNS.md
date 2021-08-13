@@ -17,8 +17,13 @@ Il existe des mauvais pratiques de configuration qui pourraient mener a des fail
 
 # Configuration des contre-mesures
 ## Mises à jour et configuration
+### Mises à jour
+Pour garder debian à jour il nous suffira d'utiliser ```sudo apt-get update && sudo apt-get upgrade``` régulièrement afin de tenir le système à jour. Il faudra évidemment le faire sur le VPS mais également sur le container docker. Ces commandes permettront de mettre a jour tous les package installés auparavant via apt-get.
 
+### Configuration
+Pour empêcher le transfert de zone il faut aller dans le fichier named.conf du serveur bind9 et rajouter dans la section ```options``` la ligne suivante ```allow-transfer {"none";};```
 ## DNSSEC et Fail2ban
+
 
 # Sources
 https://www.cloudflare.com/fr-fr/learning/ddos/dns-amplification-ddos-attack/
@@ -27,3 +32,5 @@ https://www.nameshield.com/ressources/lexique/dns-cache-poisoning/
 https://www.infoblox.com/wp-content/uploads/2016/04/infoblox-whitepaper-top5-dns-security-attack-risks-how-to-avoid-them_0.pdf
 https://www.dnsstuff.com/prevent-ddos-attack
 https://buzut.net/installer-et-parametrer-fail2ban/
+https://www.howtoforge.com/community/threads/how-do-i-disable-zone-transfers-in-bind.47158/
+https://www.debian.org/doc/manuals/debian-faq/uptodate.en.html
