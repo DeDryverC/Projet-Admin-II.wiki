@@ -7,14 +7,23 @@ Une attaque DDoS arrive lorsqu'un pirate utilise un résolveur DNS ouvert pour s
 ### Cache poisoning
 Aussi appelée "pollution de cache", cette technique consiste à profiter de vulnérabilités ou de mauvaises configurations de serveurs DNS pour injecter des informations d'adressage malveillante afin de renvoyer l'utilisateur vers un mauvais site. Ces utilisateurs se retrouvent alors sur un site qui pourrait ressembler a l'original et donc se faire hameçonner si la réplique du site est fidèle.
 
-
 # Contre mesures possibles
+## Mises à jour
+Dans un premier temps la mesure a prendre la plus importante est de garder tous les logiciels à jour afin d'être sur que les derniers patchs de sécurités sont bien présents pour empêcher une personne malveillante de profiter de failles potentielles.
+## Outils de protection
+Il existe des outils tels que DNSSEC qui permettent de sécurisé l'authenticité de la réponse DNS et donc empêcher le cache poisoning. D'autres outils comme fail2ban permettent de protéger des tentatives de DDoS en bloquant les ip's desquelles ces attaques viendraient.
+## Configuration du DNS
+Il existe des mauvais pratiques de configuration qui pourraient mener a des failles de sécurité comme par exemple autoriser le transfert de zone, ce qui peut mener a révéler des informations par rapport a la topologie de notre réseau et donc révéler des failles.
 
 # Configuration des contre-mesures
+## Mises à jour et configuration
 
+## DNSSEC et Fail2ban
 
 # Sources
 https://www.cloudflare.com/fr-fr/learning/ddos/dns-amplification-ddos-attack/
 https://www.securityweek.com/five-dns-threats-you-should-protect-against
 https://www.nameshield.com/ressources/lexique/dns-cache-poisoning/
 https://www.infoblox.com/wp-content/uploads/2016/04/infoblox-whitepaper-top5-dns-security-attack-risks-how-to-avoid-them_0.pdf
+https://www.dnsstuff.com/prevent-ddos-attack
+https://buzut.net/installer-et-parametrer-fail2ban/
