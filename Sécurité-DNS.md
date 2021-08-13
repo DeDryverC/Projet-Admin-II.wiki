@@ -34,8 +34,35 @@ Pour la configuration on se déplace dans le dossier /etc/fail2ban et on copie j
 et on va configurer le fichier .local avec nano.
 
 Quand on est dans le fichier jail.local on peut configurer fail2ban sur des services en particulier et choisir les paramètres que nous souhaitons. Lorsqu'on a la configuration souhaitée il faut redémarrer le service avec ```sudo systemctl restart fail2ban```
+Pour toute information de configuration: [Install fail2ban on debian](https://linuxize.com/post/install-configure-fail2ban-on-debian-10/)
 
 ### DNSSEC : installation et configuration
+1. Tout d'abord il faut activer l'utilisation de DNSSEC dans named.conf du serveur bind9 en rajoutant ces lignes dans la section ```options``` 
+```
+dnssec-enable yes;
+dnssec-validation auto;
+```
+
+2. Après ça il nous faut générer deux paires de clés Key Signing Key (KSK) et Zone Signing Key (ZSK), on peut également les renommer ensuite pour nous faciliter la tâche.
+
+```
+dnssec-keygen -a RSASHA256 -b 1024 -f KSK l1-4.ephec-ti.be
+dnssec-keygen -a RSASHA256 -b 1024 l1-4.ephec-ti.be
+```
+
+3. Une fois les clés générées on référence les clés publiques ZSK et KSK dans le fichier de zone de bind 
+```
+$INCLUDE "[dossier des clés]/[nom de la clé].key" #zsk 
+$INCLUDE "[dossier des clés]/[nom de la clé].key" #ksk
+```
+
+4. La prochaine étape est de signer la zone en utilisant les clés secrètes
+```
+dnssec-signzone -t -k [chemin de la KSK privée] l1-4.ephec-ti.be [chemin de la ZSK privée]
+```
+
+5. Pour finir il faut reconfigurer bind9 en chargeant le nouveau fichier de zone crypté (avec une extension .signed) à la place de l'ancien dans named.conf
+
 
 # Sources
 https://www.cloudflare.com/fr-fr/learning/ddos/dns-amplification-ddos-attack/
@@ -47,3 +74,5 @@ https://buzut.net/installer-et-parametrer-fail2ban/
 https://www.howtoforge.com/community/threads/how-do-i-disable-zone-transfers-in-bind.47158/
 https://www.debian.org/doc/manuals/debian-faq/uptodate.en.html
 https://linuxize.com/post/install-configure-fail2ban-on-debian-10/
+https://www.geeksforgeeks.org/dnssec-keygen-command-in-linux-with-examples/
+https://blog.apnic.net/2019/05/23/how-to-deploying-dnssec-with-bind-and-ubuntu-server/
