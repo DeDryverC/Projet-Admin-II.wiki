@@ -22,8 +22,20 @@ Pour garder debian à jour il nous suffira d'utiliser ```sudo apt-get update && 
 
 ### Configuration
 Pour empêcher le transfert de zone il faut aller dans le fichier named.conf du serveur bind9 et rajouter dans la section ```options``` la ligne suivante ```allow-transfer {"none";};```
-## DNSSEC et Fail2ban
 
+## DNSSEC et Fail2ban
+### Fail2ban : installation et configuration
+Pour l'installation sur le VPS
+```
+sudo apt update
+sudo apt install fail2ban
+```
+Pour la configuration on se déplace dans le dossier /etc/fail2ban et on copie jail.conf dans jail.local avec ```sudo cp /etc/fail2ban/jail.{conf,local}```
+et on va configurer le fichier .local avec nano.
+
+Quand on est dans le fichier jail.local on peut configurer fail2ban sur des services en particulier et choisir les paramètres que nous souhaitons. Lorsqu'on a la configuration souhaitée il faut redémarrer le service avec ```sudo systemctl restart fail2ban```
+
+### DNSSEC : installation et configuration
 
 # Sources
 https://www.cloudflare.com/fr-fr/learning/ddos/dns-amplification-ddos-attack/
@@ -34,3 +46,4 @@ https://www.dnsstuff.com/prevent-ddos-attack
 https://buzut.net/installer-et-parametrer-fail2ban/
 https://www.howtoforge.com/community/threads/how-do-i-disable-zone-transfers-in-bind.47158/
 https://www.debian.org/doc/manuals/debian-faq/uptodate.en.html
+https://linuxize.com/post/install-configure-fail2ban-on-debian-10/
