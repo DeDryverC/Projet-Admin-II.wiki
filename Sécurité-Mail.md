@@ -31,9 +31,38 @@ et on va configurer le fichier .local avec nano.
 Quand on est dans le fichier jail.local on peut configurer fail2ban sur des services en particulier et choisir les paramètres que nous souhaitons. Lorsqu'on a la configuration souhaitée il faut redémarrer le service avec ```sudo systemctl restart fail2ban```
 Pour toute information de configuration: [Install fail2ban on debian](https://linuxize.com/post/install-configure-fail2ban-on-debian-10/)
 
-### SPF/DKIM/DMARC
+### SPF (Sender Policy Framework)
+SPF empêchera les spammeurs d'envoyer des messages au nom de notre domaine, avec DMARC il donnera au récepteur des informations sur la fiabilité de l'origine d'un mail
+
+Installation: 
+### DKIM
+
+### DMARC
 
 ### TLS
+TLS est un protocole de sécurisation des échanges sur réseau et qui va nous permettre de chiffrer nos mails et donc de sécuriser l'envoi et la réception de ceux-ci
+
+Installation:
+On édite la configuration de postfix ```nano /etc/postfix/main.cf``` et on modifie le fichier de manière à obtenir une configuration semblable à cela, tout en n'oubliant pas de modifier les chemins d'accès au certificat à notre certificat TLS
+```
+# TLS parameters
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = no
+smtpd_tls_key_file = /etc/letsencrypt/live/vps.adminpasbete.fr/privkey.pem
+smtpd_tls_cert_file = /etc/letsencrypt/live/vps.adminpasbete.fr/fullchain.pem
+smtpd_tls_CAfile = /etc/letsencrypt/live/vps.adminpasbete.fr/cert.pem
+smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache
+# on active TLS pour les connexions sortantes
+# Sur un postfix anterieur a 2.3, c'est smtp_use_tls = yes
+smtp_tls_security_level = may
+smtp_tls_key_file = /etc/letsencrypt/live/vps.adminpasbete.fr/privkey.pem
+smtp_tls_cert_file = /etc/letsencrypt/live/vps.adminpasbete.fr/fullchain.pem
+smtp_tls_CAfile = /etc/letsencrypt/live/vps.adminpasbete.fr/cert.pem
+smtp_tls_note_starttls_offer = yes
+smtp_tls_enforce_peername = no
+```
+Ensuite on redémarre postfix ```service postfix restart```
 
 ### Spamassassin
 SpamAssassin est un filtre anti-spam open source qui permet à l'administrateur du service mail de filtrer et de bloquer les spams
@@ -80,3 +109,6 @@ https://www.paloaltonetworks.com/cyberpedia/what-is-a-denial-of-service-attack-d
 http://library.ahima.org/doc?oid=99319#.YReegFNR3cs <br/>
 https://www.quennec.fr/trucs-astuces/systèmes/gnulinux/utilisation/postfix-spamassassin <br/>
 https://spamassassin.apache.org <br/>
+https://www.adminmalin.fr/chiffrement-des-emails-sortant-postfix/ <br/>
+https://www.internetsociety.org/deploy360/tls/basics/#:~:text=Transport%20Layer%20Security%20(TLS)%20encrypts,card%20numbers%2C%20and%20personal%20correspondence. <br/>
+https://www.dmarcanalyzer.com/fr/spf-4/ <br/>
