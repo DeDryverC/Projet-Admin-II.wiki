@@ -92,12 +92,12 @@ smtpd_milters = inet:localhost:12301
 non_smtpd_milters = inet:localhost:12301
 ```
 
-4. On créé les dossiers:
+5. On créé les dossiers:
 ```
 mkdir /etc/opendkim
 mkdir /etc/opendkim/keys
 ```
-5. On édite le fichier ```/etc/opendkim/TrustedHosts```
+6. On édite le fichier ```/etc/opendkim/TrustedHosts```
 et on déclare les zones de confiance:
 ```
 127.0.0.1
@@ -105,14 +105,25 @@ localhost
 192.168.0.1/24
 *.l1-4.ephec-ti.be
 ```
-6. On édite le fichier ```/etc/opendkim/KeyTable``` et on insère la ligne suivante qui contient la déclaration des clés par domaine
+7. On édite le fichier ```/etc/opendkim/KeyTable``` et on insère la ligne suivante qui contient la déclaration des clés par domaine
 ```mail._domainkey.[domaine] [domaine]:mail:/etc/opendkim/keys/[domaine]/mail.private```
-7. On édite la table de signature dans le fichier ```etc/opendkim/SigningTable```
+8. On édite la table de signature dans le fichier ```etc/opendkim/SigningTable```
 et on modifie les domaines en fonction de notre besoin ```*@[nom_de_domaine] mail._domainkey.[nom_de_domaine]```
-8. Comme on utilise spamassassin et qu'on a installé spamass-milter on doit modifier le paramètre OPTIONS dans ```/etc/default/spamass-milter```
+9. Comme on utilise spamassassin et qu'on a installé spamass-milter on doit modifier le paramètre OPTIONS dans ```/etc/default/spamass-milter```
 avec la ligne suivant ```OPTIONS="-u spamass-milter -i 127.0.0.1 -m -I -- --socket=/var/run/spamassassin/spamd.sock"```
 
-9. Pour finir on redémarre les services:
+10. On va maintenant générer les clés DKIM avec les commandes suivantes:
+```
+cd /etc/opendkim/keys
+mkdir l1-4.ephec-ti.be
+cd l1-4.ephec-ti.be
+opendkim-genkey -s mail -d l1-4.ephec-ti.be
+chown opendkim:opendkim mail.private
+cat /etc/opendkim/keys/l1-4.ephec-ti.be/mail.txt
+```
+et on ajoute la clé créée dans le fichier de zone du DNS.
+
+11. Pour finir on redémarre les services:
 ```
 service postfix restart
 service spamass-milter restart
@@ -241,3 +252,4 @@ https://www.skyminds.net/serveur-dedie-ajouter-lauthentification-dmarc-a-postfix
 https://fr.wikipedia.org/wiki/DMARC <br/>
 https://www.cloudns.net/wiki/article/40/ <br/>
 https://www.computerworld.com/article/2833006/how-to-setup-reverse-dns-and-ptr-records.html <br/>
+https://maximepiazzola.wordpress.com/2017/05/15/configurer-un-serveur-mail-avec-spf-et-dkim/ <br/>
