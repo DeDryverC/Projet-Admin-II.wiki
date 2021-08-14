@@ -232,8 +232,6 @@ Nous avons besoin d'un record PTR pour nous assurer que le nom de domaine donné
 On va donc insérer le record suivant dans le fichier de zone du DNS:
 ```135.125.101.201.in-addr.arpa.    	IN	PTR	mail.l1-4.ephec-ti.be```
 
-### Non open relay
-
 # Analyse MXToolBox
 Mon service n'étant pas configuré il m'est impossible de lte
 
