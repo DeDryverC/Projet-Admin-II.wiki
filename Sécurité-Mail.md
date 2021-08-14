@@ -12,28 +12,71 @@ Le serveur et le clients sont susceptibles d'être victime de malware, si notre 
 ## Mises à jour et mauvaises pratiques
 Encore une fois, mettre tous les logiciels à jour pour être sur d'avoir installé les derniers patchs de sécurité est une des étapes les plus importantes pour la sécurité du service.
 
-# Contre mesures possibles
+# Contre mesures possibles et configurations 
 ## Mise à jour des logiciels
-Pour garder les logiciels à jour sur debian il faut régulièrement
+Pour garder les logiciels à jour sur debian il faut régulièrement utiliser la commande ```sudo apt-get update && sudo apt-get upgrade``` afin de garder les package installés a jour.
 
 ## Outils de sécurité
-### fail2ban
-### SPK/DKIM/DMARC
-### TLS
-### Spamassassin
+### Fail2ban
+Fail2ban permet de réduire le rythme des tentatives d'authentifications incorrectes et donc de bannir automatiquement les intrus pendant une durée déterminée.
 
+Pour l'installation sur le VPS
+```
+sudo apt update
+sudo apt install fail2ban
+```
+Pour la configuration on se déplace dans le dossier /etc/fail2ban et on copie jail.conf dans jail.local avec ```sudo cp /etc/fail2ban/jail.{conf,local}```
+et on va configurer le fichier .local avec nano.
+
+Quand on est dans le fichier jail.local on peut configurer fail2ban sur des services en particulier et choisir les paramètres que nous souhaitons. Lorsqu'on a la configuration souhaitée il faut redémarrer le service avec ```sudo systemctl restart fail2ban```
+Pour toute information de configuration: [Install fail2ban on debian](https://linuxize.com/post/install-configure-fail2ban-on-debian-10/)
+
+### SPF/DKIM/DMARC
+
+### TLS
+
+### Spamassassin
+SpamAssassin est un filtre anti-spam open source qui permet à l'administrateur du service mail de filtrer et de bloquer les spams
+
+Installation et configuration:
+1. On installe spamassassin ```apt-get install spamassassin```
+2. On créée le répertoire de spamassassin, on ajoute le user et le group au système, et ensuite on change les droits sur le répertoire
+```
+sudo mkdir /var/spool/spamassassin
+sudo useradd -d /var/spool/spamassassin -s /bin/false spamassassin
+sudo chown spamassassin:spamassassin /var/spool/spamassassin -Rc
+```
+3. On active spamassassin en suivant la configuration suivante
+```
+$ cat /etc/default/spamassassin | egrep -v '^(#|$)'
+ENABLED=1
+OPTIONS="--create-prefs --max-children 5 --helper-home-dir -u spamassassin -g spamassassin"
+PIDFILE="/var/run/spamd.pid"
+CRON=1
+```
+et on ré-écrit le début de l'objet des mails considérés comme du spam dans le fichier /etc/spamassassin/local.cf en modifiant par ```rewrite_header Subject __SPAM__```
+
+4. On redémarre spamassassin ```service spamassassin restart```
+5. On modifie la configuration de postfix en éditant le fichier /etc/postfix/master.cf
+==> On remplace la ligne smtp par 
+```
+smtp      inet  n       -       n       -       -       smtpd   -o content_filter=spamassassin
+```
+==> On ajoute cette ligne à la fin du fichier
+```
+spamassassin unix -     n       n       -       -       pipe user=spamassassin argv=/usr/bin/spamc -f -e /usr/sbin/sendmail -oi -f ${sender} ${recipient}
+```
+Et on redémarre postfix ```service postfix restart```
 
 ## Configuration du serveur Mail
 ### Record PTR
-### 
+### Non open relay
 
 
-
-# Configuration des contre-mesures
-
-
-#Sources
-https://www.apriorit.com/qa-blog/428-mail-server-security-testing
-https://www.cbtnuggets.com/blog/certifications/microsoft/5-threats-to-your-email-server
-https://www.paloaltonetworks.com/cyberpedia/what-is-a-denial-of-service-attack-dos
-http://library.ahima.org/doc?oid=99319#.YReegFNR3cs
+# Sources
+https://www.apriorit.com/qa-blog/428-mail-server-security-testing <br/>
+https://www.cbtnuggets.com/blog/certifications/microsoft/5-threats-to-your-email-server <br/>
+https://www.paloaltonetworks.com/cyberpedia/what-is-a-denial-of-service-attack-dos <br/>
+http://library.ahima.org/doc?oid=99319#.YReegFNR3cs <br/>
+https://www.quennec.fr/trucs-astuces/systèmes/gnulinux/utilisation/postfix-spamassassin <br/>
+https://spamassassin.apache.org <br/>
