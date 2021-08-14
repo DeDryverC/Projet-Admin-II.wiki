@@ -71,6 +71,27 @@ Socket                  inet:12301@localhost
 smtpd_milters = unix:/spamass/spamass.sock, inet:localhost:12301
 non_smtpd_milters = unix:/spamass/spamass.sock, inet:localhost:12301
 ```
+4. On va dans le fichier de configuration de postfix ```/etc/postfix/main.cf```
+et on insère ou modifie les lignes pour avoir ceci:
+```
+myhostname = l1-4.ephec-ti.be
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+myorigin = /etc/mailname
+mydestination = l1-4.ephec-ti.be, vps402861.ovh.net, localhost.ovh.net, localho$
+relayhost =
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+mailbox_command = procmail -a « $EXTENSION »
+mailbox_size_limit = 0
+recipient_delimiter = +
+inet_interfaces = all
+socket= inet:12301@localhost
+milter_protocol = 2
+milter_default_action = accept
+smtpd_milters = inet:localhost:12301
+non_smtpd_milters = inet:localhost:12301
+```
+
 4. On créé les dossiers:
 ```
 mkdir /etc/opendkim
@@ -195,8 +216,15 @@ Et on redémarre postfix ```service postfix restart```
 
 ## Configuration du serveur Mail
 ### Record PTR
+Nous avons besoin d'un record PTR pour nous assurer que le nom de domaine donné est bien connecté l'ip. Le record PTR est d'ailleurs nécessaire dans la mesure ou la plupart des fournisseurs mails rejettent ou cachent les mails provenant de serveurs mail sans reverse DNS correct.
+ 
+On va donc insérer le record suivant dans le fichier de zone du DNS:
+```135.125.101.201.in-addr.arpa.    	IN	PTR	mail.l1-4.ephec-ti.be```
+
 ### Non open relay
 
+# Analyse MXToolBox
+Mon service n'étant pas configuré il m'est impossible de lte
 
 # Sources
 https://www.apriorit.com/qa-blog/428-mail-server-security-testing <br/>
@@ -211,3 +239,5 @@ https://www.dmarcanalyzer.com/fr/spf-4/ <br/>
 https://www.malekal.com/installer-configurer-postfix-spf-dkim-dmarc/ <br/>
 https://www.skyminds.net/serveur-dedie-ajouter-lauthentification-dmarc-a-postfix-et-bind/ <br/>
 https://fr.wikipedia.org/wiki/DMARC <br/>
+https://www.cloudns.net/wiki/article/40/ <br/>
+https://www.computerworld.com/article/2833006/how-to-setup-reverse-dns-and-ptr-records.html <br/>
