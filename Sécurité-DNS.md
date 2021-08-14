@@ -11,9 +11,9 @@ Aussi appelée "pollution de cache", cette technique consiste à profiter de vul
 ## Mises à jour
 Dans un premier temps la mesure a prendre la plus importante est de garder tous les logiciels à jour afin d'être sur que les derniers patchs de sécurités sont bien présents pour empêcher une personne malveillante de profiter de failles potentielles.
 ## Outils de protection
-Il existe des outils tels que DNSSEC qui permettent de sécurisé l'authenticité de la réponse DNS et donc empêcher le cache poisoning. D'autres outils comme fail2ban permettent de protéger des tentatives de DDoS en bloquant les ip's desquelles ces attaques viendraient.
+Il existe des outils tels que DNSSEC qui permettent de sécuriser l'authenticité de la réponse DNS et donc d'empêcher le cache poisoning. D'autres outils comme fail2ban permettent de protéger des tentatives de DDoS en bloquant les ip's desquelles ces attaques viendraient.
 ## Configuration du DNS
-Il existe des mauvais pratiques de configuration qui pourraient mener a des failles de sécurité comme par exemple autoriser le transfert de zone, ce qui peut mener a révéler des informations par rapport a la topologie de notre réseau et donc révéler des failles.
+Il existe des mauvaises pratiques de configuration qui pourraient mener a des failles de sécurité comme par exemple autoriser le transfert de zone, ce qui peut mener a révéler des informations par rapport a la topologie de notre réseau et donc révéler des failles.
 
 # Configuration des contre-mesures
 ## Mises à jour et configuration
