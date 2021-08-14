@@ -14,7 +14,7 @@
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Mail)
 * Config
 * Doc
-* Sécurité
+* [Sécurité](https://github.com/DeDryverC/Projet-Admin-II/wiki/Sécurité-Mail)
 ## Service VoIP
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-VoIP)
 * [Installation](https://github.com/DeDryverC/Projet-Admin-II/wiki/Installation-VoIP)
