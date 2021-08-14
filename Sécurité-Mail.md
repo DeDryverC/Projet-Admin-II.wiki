@@ -91,8 +91,49 @@ et on modifie les domaines en fonction de notre besoin ```*@[nom_de_domaine] mai
 8. Comme on utilise spamassassin et qu'on a installé spamass-milter on doit modifier le paramètre OPTIONS dans ```/etc/default/spamass-milter```
 avec la ligne suivant ```OPTIONS="-u spamass-milter -i 127.0.0.1 -m -I -- --socket=/var/run/spamassassin/spamd.sock"```
 
-
+9. Pour finir on redémarre les services:
+```
+service postfix restart
+service spamass-milter restart
+service opendkim restart
+```
 ### DMARC (Domain-based Message Authentication, Reporting and Conformance)
+DMARC est une méthode d'authentification qui a pour objectif d'empêcher les pirates d'usurper l'identité d'une organisation ou domaine. DMARC va donc valider ou non un message après plusieurs contrôles.
+
+Configuration:
+1. On édite le fichier de zone du DNS et on y rajoute ```_dmarc TXT ( "v=DMARC1;p=quarantine;sp=quarantine;pct=100;adkim=r;aspf=r;fo=1;ri=86400;rua=mailto:dmarc@l1-4.ephec-ti.be;ruf=mailto:dmarc@l1-4.ephec-ti.be;rf=afrf" )``` et on redémarre le service ```service bind9 restart```
+
+2. On installe opendmarc ```apt install opendmarc```
+3. On édite le fichier de configuration opendmarc ```/etc/opendmarc.conf```
+et ajoute ou modifie ces lignes:
+```
+AuthservID mail.example.com
+    PidFile /var/run/opendmarc.pid #Debian default
+    RejectFailures false
+    Syslog true
+    TrustedAuthservIDs mail.example.com,mail2.example.com
+    UMask 0002
+    UserID opendmarc:opendmarc
+    IgnoreHosts /etc/opendmarc/ignore.hosts
+    HistoryFile /var/run/opendmarc/opendmarc.dat
+    #for testing:
+    SoftwareHeader true
+```
+4. On créé le fichier d'exclusion:
+```
+mkdir /etc/opendmarc
+nano /etc/opendmarc/ignore.hosts
+```
+et on y ajoute les réseaux et domaines de confiance
+```
+localhost
+10.0.0.0/24
+```
+
+5. On configure le fichier default d'opendmarc ```etc/default/opendmarc```
+avec une directive socket ```SOCKET="inet:54321@localhost"``` et on fait en sorte que opendmarc soit lancé au démarrage ```sudo systemctl enable opendmarc```
+
+6. On démarre opendmarc ```service opendmarc start```
 
 ### TLS
 TLS est un protocole de sécurisation des échanges sur réseau et qui va nous permettre de chiffrer nos mails et donc de sécuriser l'envoi et la réception de ceux-ci
@@ -168,3 +209,5 @@ https://www.adminmalin.fr/chiffrement-des-emails-sortant-postfix/ <br/>
 https://www.internetsociety.org/deploy360/tls/basics/#:~:text=Transport%20Layer%20Security%20(TLS)%20encrypts,card%20numbers%2C%20and%20personal%20correspondence. <br/>
 https://www.dmarcanalyzer.com/fr/spf-4/ <br/>
 https://www.malekal.com/installer-configurer-postfix-spf-dkim-dmarc/ <br/>
+https://www.skyminds.net/serveur-dedie-ajouter-lauthentification-dmarc-a-postfix-et-bind/ <br/>
+https://fr.wikipedia.org/wiki/DMARC <br/>
