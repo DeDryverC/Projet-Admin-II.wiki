@@ -63,6 +63,8 @@ dnssec-signzone -t -k [chemin de la KSK privée] l1-4.ephec-ti.be [chemin de la 
 
 5. Pour finir il faut reconfigurer bind9 en chargeant le nouveau fichier de zone crypté (avec une extension .signed) à la place de l'ancien dans named.conf
 
+# Test MXToolbox
+Mon DNS n'étant pas configuré il m'est impossible de le tester sur MXToolbox
 
 # Sources
 https://www.cloudflare.com/fr-fr/learning/ddos/dns-amplification-ddos-attack/
