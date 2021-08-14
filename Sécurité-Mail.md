@@ -34,10 +34,65 @@ Pour toute information de configuration: [Install fail2ban on debian](https://li
 ### SPF (Sender Policy Framework)
 SPF empêchera les spammeurs d'envoyer des messages au nom de notre domaine, avec DMARC il donnera au récepteur des informations sur la fiabilité de l'origine d'un mail
 
-Installation: 
-### DKIM
+Configuration:
+On rajoute un record dans la configuration du DNS, ce record signifie que seul le serveur 135.125.101.210 peut envoyer des mails pour ce domaine 
+=> ```@ 10800 IN TXT "v=spf1 ip4:135.125.101.201 ~all"```
 
-### DMARC
+### DKIM (DomainKeys Identified Mail)
+DKIM permet de prouver que notre serveur SMTP est bien l'émetteur des mails, on cherche encore une fois à se protéger de l'usurpation d'identité
+Configuration:
+1. On installe opendkim en rajoutant une option car on utilise spamassassin ```apt-get install opendkim opendkim-tools spamass-milter```
+2. On édite le fichier ```/etc/opendkim.conf``` et on rajoute les lignes suivantes à la fin:
+```
+AutoRestart             Yes
+AutoRestartRate         10/1h
+UMask                   002
+Syslog                  yes
+SyslogSuccess           Yes
+LogWhy                  Yes
+
+Canonicalization        relaxed/simple
+
+ExternalIgnoreList      refile:/etc/opendkim/TrustedHosts
+InternalHosts           refile:/etc/opendkim/TrustedHosts
+KeyTable                refile:/etc/opendkim/KeyTable
+SigningTable            refile:/etc/opendkim/SigningTable
+
+Mode                    sv
+PidFile                 /var/run/opendkim/opendkim.pid
+SignatureAlgorithm      rsa-sha256
+
+UserID                  opendkim:opendkim
+
+Socket                  inet:12301@localhost
+```
+3. On édite ```/etc/default/opendkim``` et on ajoute à la fin:
+```
+smtpd_milters = unix:/spamass/spamass.sock, inet:localhost:12301
+non_smtpd_milters = unix:/spamass/spamass.sock, inet:localhost:12301
+```
+4. On créé les dossiers:
+```
+mkdir /etc/opendkim
+mkdir /etc/opendkim/keys
+```
+5. On édite le fichier ```/etc/opendkim/TrustedHosts```
+et on déclare les zones de confiance:
+```
+127.0.0.1
+localhost
+192.168.0.1/24
+*.l1-4.ephec-ti.be
+```
+6. On édite le fichier ```/etc/opendkim/KeyTable``` et on insère la ligne suivante qui contient la déclaration des clés par domaine
+```mail._domainkey.[domaine] [domaine]:mail:/etc/opendkim/keys/[domaine]/mail.private```
+7. On édite la table de signature dans le fichier ```etc/opendkim/SigningTable```
+et on modifie les domaines en fonction de notre besoin ```*@[nom_de_domaine] mail._domainkey.[nom_de_domaine]```
+8. Comme on utilise spamassassin et qu'on a installé spamass-milter on doit modifier le paramètre OPTIONS dans ```/etc/default/spamass-milter```
+avec la ligne suivant ```OPTIONS="-u spamass-milter -i 127.0.0.1 -m -I -- --socket=/var/run/spamassassin/spamd.sock"```
+
+
+### DMARC (Domain-based Message Authentication, Reporting and Conformance)
 
 ### TLS
 TLS est un protocole de sécurisation des échanges sur réseau et qui va nous permettre de chiffrer nos mails et donc de sécuriser l'envoi et la réception de ceux-ci
@@ -112,3 +167,4 @@ https://spamassassin.apache.org <br/>
 https://www.adminmalin.fr/chiffrement-des-emails-sortant-postfix/ <br/>
 https://www.internetsociety.org/deploy360/tls/basics/#:~:text=Transport%20Layer%20Security%20(TLS)%20encrypts,card%20numbers%2C%20and%20personal%20correspondence. <br/>
 https://www.dmarcanalyzer.com/fr/spf-4/ <br/>
+https://www.malekal.com/installer-configurer-postfix-spf-dkim-dmarc/ <br/>
