@@ -1,11 +1,13 @@
 # Organisation des fichiers
 ## Web interne
 ```
+Partie configuration:
 /
 ├───etc
     └───apache2
         |-local.conf
 
+Partie php
 /
 ├───var
     └───www
