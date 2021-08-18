@@ -68,7 +68,7 @@ On peut également faire un backup du service avant d'upgrade pour être sur de 
 ## Erreurs fréquentes
 * Erreur d'accès à cause d'un manque de droit de lecture sur les dossiers d'un site => ```chmod``` ou ```chown```
 * Erreur d'accès parce que le chemin précisé dans le paramètre Directory du fichier .conf n'est pas le bon chemin
-* Erreur d'accès car le site est en conflit avec la configuration par défaut 000-default.conf => il faut désactiver cette configuration avec ```a2dessite 000-default.conf```
+* Erreur d'accès car le site est en conflit avec la configuration par défaut 000-default.conf => il faut désactiver cette configuration avec ```a2dissite 000-default.conf```
 * Erreur car le port précisé dans la configuration est déjà utilisé, dans ce cas on peut utiliser ```sudo netstat -tulpn | grep LISTEN``` pour voir si le port est effectivement utilisé et voir quelle décision prendre si il y a bel et bien un conflit de ports
 
 # Sources
