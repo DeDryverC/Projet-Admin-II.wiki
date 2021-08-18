@@ -2,6 +2,7 @@
  * [Schéma global](https://github.com/DeDryverC/Projet-Admin-II/wiki/Schéma-de-l'architecture-du-réseau)
 # Evaluation
 * [Recherche Documentaire DNSSEC](https://github.com/DeDryverC/Projet-Admin-II/wiki/Recherche-documentaire---DNSSEC)
+* [HTTPS, firewall & fail2ban](https://github.com/DeDryverC/Projet-Admin-II/wiki/HTTPS,-Firewall-&-fail2ban)
 ## Service DNS
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-DNS)
 * Config
@@ -11,7 +12,7 @@
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Web)
 * [Config](https://github.com/DeDryverC/Projet-Admin-II/wiki/Configuration-Web)
 * [Doc](https://github.com/DeDryverC/Projet-Admin-II/wiki/Documentation-Web)
-* [Sécurité](https://github.com/DeDryverC/Projet-Admin-II/wiki/Sécurité-web)
+* Sécurité
 ## Service Mail
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Mail)
 * Config
