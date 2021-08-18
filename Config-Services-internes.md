@@ -42,4 +42,6 @@ Partie php
             |-1.168.192.in-addr.arpa
             |-local.woodytoys
 ```
+
+Les fichiers des différents services sont organisés comme indiqué ci-dessus, selon les pratiques courantes de chaque logiciel utilisé: apache et bind.
 # Etat du service
