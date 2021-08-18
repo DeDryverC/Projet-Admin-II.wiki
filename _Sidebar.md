@@ -24,7 +24,7 @@
 ## Service interne
 * [Analyse](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-Service-Interne)
 * [Config](https://github.com/DeDryverC/Projet-Admin-II/wiki/Config-Services-internes)
-* Doc
+* [Doc](https://github.com/DeDryverC/Projet-Admin-II/wiki/Documentation-Services-Internes)
 * Sécurité
 ## Prototype
 * [Analyse et Schéma](https://github.com/DeDryverC/Projet-Admin-II/wiki/Analyse-et-schema)
