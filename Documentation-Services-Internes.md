@@ -78,7 +78,7 @@ GRANT ALL PRIVILEGES ON woodytoys.* TO '[nom d'utilisateur]';
 ```
 
 
-### Utilisateur
+### Poste utilisateur
 Pour créer un nouvel utilisateur il suffit de run l'image docker "poste" dans le network woodytoys en précisant l'ip du poste et le dns qu'il doit utiliser:
 ```
 docker run -it -rm -d --network woodytoys --ip [ip du poste] --dns 192.168.1.2 --name poste_exemple poste
@@ -86,7 +86,26 @@ docker run -it -rm -d --network woodytoys --ip [ip du poste] --dns 192.168.1.2 -
 Quand l'utilisateur est créé, il faut ensuite modifier son fichier /etc/resolv.conf et insérer l'ip du résolveur
 
 ## Mises à jour
-
+### Web interne
+Pour mettre apache a jour il suffit simplement d'effectuer les commandes suivantes:
+```
+sudo service apache2 stop 
+sudo apt-get update && sudo apt-get upgrade
+apt-get install apache2
+```
+### Poste utilisateur
+Pour mettre à jour les package installés sur le poste, il suffit d'entrer ```sudo apt-get update && suo apt-get upgrade -y```
+### Base de données
+Pour mettre à jour mysql l faut d'abord stopper le service avec ```service mysqld stop```, ensuite mettre a jour apt avec ```sudo apt-get update && sudo apt-get upgrade``` et pour finir on update mysql avec ```sudo apt-get install mysql-server``` On peut ensuite rallumer le service. On peut également faire un backup du service avant d'upgrade pour être sur de ne perdre aucune donnée
+### Résolveur et SOA interne
+Pour mettre à jour bind9:
+```
+service bind9 stop
+apt-get update
+apt-get install --only-upgrade bind9
+service bind9 start
+```
+Quand on met à jour le fichier de zone, il faut absolument que le numéro de série du nouveau fichier soit plus haut que l'ancien, on doit donc l'augmenter dans ce fichier à la variable Serial.
 
 # Troubleshooting et erreur fréquentes
 # Sources
