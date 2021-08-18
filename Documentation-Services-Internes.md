@@ -109,4 +109,35 @@ service bind9 start
 Quand on met à jour le fichier de zone, il faut absolument que le numéro de série du nouveau fichier soit plus haut que l'ancien, on doit donc l'augmenter dans ce fichier à la variable Serial.
 
 # Troubleshooting et erreur fréquentes
+## Troubleshooting
+### Web interne
+1. Vérifier les fichiers de config dans /etc/apache2/sites-available
+1. Vérifier le status du serveur apache : ```service apache2 status```
+1. Vérifier les logs
+1. Vérifier depuis les postes si on y à accès via lynx ```lynx www.local.woodytoys```
+### Base de données
+1. Vérifier l'état du service ```systemctl status mysql```
+1. Vérifier les utilisateurs et leurs persmissions ```show user, host from mysql.user;``` et ```show grants for '[utilisateur]'@'[host]' ```
+1. Vérifier si les sites web externe et interne ont bien accès à celle-ci
+### Résolveur et SOA interne
+1. Vérifier la configuration des fichiers dans /etc/bind
+1. Vérifier le status de bind : ```service bind9 status```
+1. Utiliser ```named-checkconf```ou ```named-checkzone [zone] [chemin vers le fichier]```
+1. Vérifier les logs
+1. Utiliser dig, ping de manière à voir si il y a un soucis au niveau d'un des deux services
+
+### Docker et réseau interne
+1. ```docker ps``` pour voir si les containers tournent bien et quels ports sont utilisés
+1. ```docker network inspect woodytoys ``` pour voir si les containers sont bien dans le réseau docker
+1. ```sudo netstat -plnt``` pour voir si les ports sont bien en cours d'utilisation sur le VPS
+
+## Erreurs fréquentes
+
 # Sources
+https://www.linuxbabe.com/debian/dns-resolver-debian-10-buster-bind9
+https://wiki.debian.org/Bind9#File_.2Fetc.2Fbind.2Fnamed.conf
+https://github.com/wklaebe/bind9/blob/master/debian/named.conf.default-zones
+https://www.installerunserveur.com/configuration-bind9
+https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-caching-or-forwarding-dns-server-on-ubuntu-14-04
+https://opensource.com/article/17/4/build-your-own-name-server
+https://manpages.debian.org/jessie/bind9/named.8.en.html#SYNOPSIS
