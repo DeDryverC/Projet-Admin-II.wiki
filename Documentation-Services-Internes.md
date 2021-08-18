@@ -1,4 +1,4 @@
-# Organisations des fichiers
+# Organisations des fichiers et des services 
 ## Web interne
 ```
 Partie configuration:
@@ -48,6 +48,7 @@ Les fichiers de configuration se trouvent dans le dossier /etc/bind , named.conf
 Les fichiers de configuration se trouvent dans le dossier /etc/bind , named.conf renvoie bind vers le fichier contenant les zones et le fichier contenant les paramètres du soa.
 Les records sont quant a eux se trouvent dans le dossier master situé également dans le dossier bind.
 
+Les services sont organisés comme sur le schéma du réseau, les containers sont en effet regroupés dans un docker network afin de simuler au mieux un réseau physique. 
 # Maintenance
 ## Ajout / retrait / modification
 ### Web interne
