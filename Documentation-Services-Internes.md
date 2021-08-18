@@ -95,7 +95,7 @@ sudo apt-get update && sudo apt-get upgrade
 apt-get install apache2
 ```
 ### Poste utilisateur
-Pour mettre à jour les package installés sur le poste, il suffit d'entrer ```sudo apt-get update && suo apt-get upgrade -y```
+Pour mettre à jour les package installés sur le poste, il suffit d'entrer ```sudo apt-get update && sudo apt-get upgrade -y```
 ### Base de données
 Pour mettre à jour mysql l faut d'abord stopper le service avec ```service mysqld stop```, ensuite mettre a jour apt avec ```sudo apt-get update && sudo apt-get upgrade``` et pour finir on update mysql avec ```sudo apt-get install mysql-server``` On peut ensuite rallumer le service. On peut également faire un backup du service avant d'upgrade pour être sur de ne perdre aucune donnée
 ### Résolveur et SOA interne
@@ -132,6 +132,16 @@ Quand on met à jour le fichier de zone, il faut absolument que le numéro de s�
 1. ```sudo netstat -plnt``` pour voir si les ports sont bien en cours d'utilisation sur le VPS
 
 ## Erreurs fréquentes
+### Apache
+1. Erreur d'accès à cause d'un manque de droit de lecture sur les dossiers d'un site => ```chmod``` ou ```chown```
+1. Erreur d'accès parce que le chemin précisé dans le paramètre Directory du fichier .conf n'est pas le bon chemin
+1. Erreur d'accès car le site est en conflit avec la configuration par défaut 000-default.conf => il faut désactiver cette configuration avec ```a2dissite 000-default.conf```
+1. Erreur car le port précisé dans la configuration est déjà utilisé, dans ce cas on peut utiliser ```sudo netstat -tulpn | grep LISTEN``` pour voir si le port est effectivement utilisé et voir quelle décision prendre si il y a bel et bien un conflit de ports
+
+### Bind
+1. Oubli de l'ouverture des ports 53 tcp/udp sur le container docker
+1. Fautes de frappes dans les fichiers de configuration
+1. Problème d'accès car on oublie de rendre le service accessible en ligne dans le fichier named.conf.options avec ```listen-on port 53 {any; };```
 
 # Sources
 https://www.linuxbabe.com/debian/dns-resolver-debian-10-buster-bind9
