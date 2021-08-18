@@ -12,6 +12,9 @@ Pour finir cette étape du déploiement il faut envoyer la clé publique de la z
 En revanche, les DNSSEC ne sont pas conçues pour maintenir la confidentialité, en effet en dehors des authentifications, les requêtes et réponses DNS ne sont pas chiffrées. Il va de soi que DNSSEC n’assure pas non plus la disponibilité du DNS. DNSSEC ne protègerait pas non plus les requêtes des utilisateurs à partir du moment où l’opérateur DNS aurait déjà été piraté et que l’auteur de ces faits entrerait des données frauduleuses. Ces extensions ne vont donc résoudre aucun problème lié au DNS même mais elles sont nécessaires pour une défense en profondeur et contre le cache poisoning, on pourrait même dire que c’est la défense la plus efficace pour les menaces qu’elle traite, c’est pourquoi elle est une sécurité complémentaire complémentaire avec les certificats SSL qui chiffrent les échanges entre navigateur internet et utilisateur.
 En conclusion, les extensions DNSSEC permettent au DNS de transmettre des données aux utilisateurs sans risquer de leur envoyer des informations frauduleuses, et cela en analysant les données reçues pour vérifier leur provenance et leur intégrité grâce aux signatures que les différentes zones auront échangé grâce a leurs clés respectives. Pour les prochaines années l’ICAAN (Internet Corporation for Assigned Names and Numbers) espère observer une adoption de plus en plus grande des DNSSEC, cela voudrait dire que partout dans le monde les utilisateurs profiteraient d’une sécurité d’authenticité dans leurs requêtes. 
 
+#Lien du pdf
+Le pdf est disponible [ici](https://ephec-my.sharepoint.com/:b:/g/personal/he201872_students_ephec_be/Earl3gdA9JtOpBTj6v-gTyEB0ETvYJCjietbAOzNexUNvg?e=vjQ5Xh)
+
 # Sources :
 https://medium.com/@rokkex/dnssec-history-description-and-why-its-needed-4980fc835130
 https://www.dnssec-deployment.org/history/
