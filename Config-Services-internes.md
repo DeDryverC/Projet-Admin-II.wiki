@@ -1,5 +1,5 @@
 # Vidéo de démo du service
-La vidéo de démonstration de ce service est disponible [ici](https://ephec-my.sharepoint.com/:v:/g/personal/he201872_students_ephec_be/EUZKw7G0AmdBvsDYOZdkZggBoLx8AF94nbae30ioTW3VZA?e=DfEeLO)
+La vidéo de démonstration de ce service est disponible [ici](https://ephec-my.sharepoint.com/:v:/g/personal/he201872_students_ephec_be/EUZKw7G0AmdBvsDYOZdkZggB9wuvRTZjvW_ABezlD8mNWA?e=wN2HRa)
 # Organisation des fichiers
 ## Web interne
 ```
