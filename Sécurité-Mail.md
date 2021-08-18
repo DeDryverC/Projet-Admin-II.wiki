@@ -36,7 +36,7 @@ SPF empêchera les spammeurs d'envoyer des messages au nom de notre domaine, ave
 
 Configuration:
 On rajoute un record dans la configuration du DNS, ce record signifie que seul le serveur 135.125.101.210 peut envoyer des mails pour ce domaine 
-=> ```@ 10800 IN TXT "v=spf1 ip4:135.125.101.201 ~all"```
+=> ```@ 10800 IN TXT "v=spf1 ip4:135.125.101.210 ~all"```
 
 ### DKIM (DomainKeys Identified Mail)
 DKIM permet de prouver que notre serveur SMTP est bien l'émetteur des mails, on cherche encore une fois à se protéger de l'usurpation d'identité
