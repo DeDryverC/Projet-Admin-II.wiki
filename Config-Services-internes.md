@@ -18,6 +18,7 @@
 
 ## Résolveur
 ```
+/
 ├───etc
     └───bind
         |-named.conf
@@ -29,6 +30,7 @@
 
 ## SOA interne
 ```
+/
 ├───etc
     └───bind
         |-named.conf
