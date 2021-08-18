@@ -15,7 +15,7 @@ Web public
 ```
 Les fichiers du service web sont agencés comme ci-dessus. Les fichiers du site vitrine ainsi que celui du site pour les revendeurs sont situés dans le dossier www. Les fichiers de configuration des deux sites sont dans le dossier sites-available. Cette organisation des fichiers à été faite en suivant le fonctionnement d'apache.
 # Etat du service
-- [x] La vitrine est accessible sur le site l1-4.ephec-ti.be
-- [x] Le site pour les revendeurs est accessible sur le site b2b.l1-4.ephec-ti.be et il permet bien d'encoder les données sur la base de données
+- [x] La vitrine est accessible à tous sur le site l1-4.ephec-ti.be
+- [x] Le site pour les revendeurs est accessible à tous sur le site b2b.l1-4.ephec-ti.be et il permet bien d'encoder les données sur la base de données avec php/mysql
 - [x] La base de données tourne et un utilisateur est créé pour donner l'accès aux revendeurs
 
