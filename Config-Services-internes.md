@@ -5,7 +5,8 @@ Partie configuration:
 /
 ├───etc
     └───apache2
-        |-local.conf
+        └───sites-available
+            |-local.conf
 
 Partie php
 /
