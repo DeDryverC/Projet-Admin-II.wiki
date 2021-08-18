@@ -14,7 +14,7 @@ Partie php
         └───html
             └───woodytoys
                 └───local
-                    |-local.conf
+                    |-index.php
 
 ```
 
