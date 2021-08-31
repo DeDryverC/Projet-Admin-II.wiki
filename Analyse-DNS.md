@@ -3,6 +3,8 @@ Le client a besoin pour son entreprise WoodyToys d'un serveur DNS qui fera offic
 Pour cela nous allons donc devoir mettre en place un DNS externe.
 
 Pour le DNS public nous auront donc besoin d'un DNS externe qui prendra en charge les requêtes venant du réseau extérieur.
+
+Il nous faudra également configurer la délégation pour connecter la zone dns à l'ensemble de la hiérarchie.
 ### Solutions possibles 
 
 **BIND9**: Bind9 est le serveur dns standard. Il est gratuit et distribué avec la plupart des distributions Linux, c'est le serveur DNS le plus déployé. Il prend en charge DNSSEC, IpV6 et RRL.
