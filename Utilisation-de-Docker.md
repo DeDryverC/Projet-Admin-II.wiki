@@ -1,1 +1,10 @@
-.
+Lors de ce projet j'ai utilisé Docker pour simuler des machines en plaçant chaque service dans un container différent.
+Docker me permettait donc de créer un sous-réseau composé uniquement de containers et donc de leur attribuer des ip selon le schéma du prototype du réseau.<br/>
+
+Pour initialiser un container j'utilisais un Dockerfile qui se servait de du système d'exploitation que j'avais sélectionné en fonction du service, ainsi que les différents package dont j'aurais besoin sur cette machine pour build une image avec ```docker image build /chemin_du_dockerfile``` et ensuite run un container avec ```docker run -it -rm -d --network woodytoys --ip [ip de la machine] --dns 192.168.1.2 --name machine_exemple nom_image```, je pouvais également me servir de l'option -p pour selectionner des ports spéciaux que la machine devrait écouter. Cette ligne permet de lancer un container dans le docker network sélectionné (en l'occurence woodytoys) et d'attribuer l'ip et le dns voulu à la machine.
+
+Pour vérifier si les machines que je voulais intégrer dans le réseau étaient bien dedans il me suffisait d'utiliser ```docker network inspect woodytoys``` qui me donnait un récapitulatif de chaque machine du réseau.
+
+Pour accéder au terminal d'un container docker j'utilisais ```docker exec -ti id_container bash```
+
+Docker était vraiment pratique dans le sens ou si quelque chose n'allait pas sur la machine ou que je n'arrivait pas à faire machine arrière avec une manipulation il me servait de supprimer ce container et d'en relancer un, sans devoir pour autant désinstaller et réinstaller. A force de manipulations avec les containers et leurs images j'en suis arrivé à bien maitriser les fonctionnalités que j'ai utilisé, mais je n'ai malheureusement pas utilisé de docker compose qui auraient peut-être pu me simplifier encore plus la vie.
