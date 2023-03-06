@@ -1,13 +1,13 @@
 # Analyse Web : 
 ## Besoin technique :
 Le client a besoin de stocker 3 services web:
-1. Un intranet dynamique que seul les personne au sein de l'entreprise ont accès.
-2. Un site web simple pour les visiteurs
-3. Un site dynamique réservé aux revendeurs B2B.
+1. Un portail Web public afin d'afficher et présenter les produit commercialisé par WoodyToys,
+2. Un site de vente en ligne type utilisateur portail réservé aux vendeurs.
+3. Un ERP qui servira pour la gestion interne de l'entreprise, notamment pour numériser la comptabilité, les ressources humaine, la gestion de stock etc.
 
 Il faut trouver une solution pour stocker et permettre soit aux employé ou aux personnes extérieur d'accéder aux différents sites selon leurs permissions. Il faut choisir un serveur et une technologie adapté a leurs besoin et optimisé.
 
-Il faut donc trouver et installer un serveur qui va gérer la mise en place des sites web, ainsi qu'un protocole et un proxy qui permettra au site d'être sécurisé. Ensuite, on va devoir configurer un serveur web ainsi que le proxy.
+Il faut donc trouver et installer un serveur qui va gérer la mise en place des sites web avec le software pour l'ERP, ainsi qu'un protocole et un proxy qui permettra au site d'être sécurisé. Ensuite, on va devoir configurer un serveur web ainsi que le proxy.
 
 ## Solution possible : 
 ### Choix du serveur : 
